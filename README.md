@@ -36,7 +36,7 @@ Media Enhancement is an independent project. It is not affiliated with, sponsore
 All are in the [latest release](../../releases/latest), whose notes list the SHA-256 checksums.
 
 - **For MPC-HC:** the installer, `Media-Enhancement-Setup-1.6.2.exe`. It can also install the converter (an option in Setup). See [Converter](#converter).
-- **For Chrome, Edge, Brave and Firefox:** the extension. For Chrome, Edge and Brave it is `Media-Enhancement-Browser-1.5.1-Chrome-Edge-Brave.zip`. For Firefox, install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) (version 1.5.1, reviewed by Mozilla). See [Browser extension](#browser-extension).
+- **For Chrome, Edge, Brave and Firefox:** the extension. For Chrome, Edge and Brave it is `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip`. For Firefox, install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Version 1.5.2 has been sent to Mozilla for review; until it is approved, the listing gives 1.5.1. See [Browser extension](#browser-extension).
 
 ## Requirements
 
@@ -56,7 +56,9 @@ All are in the [latest release](../../releases/latest), whose notes list the SHA
 
 ## Use
 
-The settings can be changed in three places. They all change the same settings, and most changes apply to the playing video straight away.
+Open a video in MPC-HC. Media Enhancement starts by itself, and you do not have to set anything: with its default settings it chooses the picture settings for each video and matches the frame rate to your display.
+
+To change a setting, use any of these three places. They all change the same settings, and most changes apply to the playing video straight away.
 
 - **In MPC-HC:** Play › Filters › Media Enhancement. The menu lists the status, Enhance video (the on/off switch, with its key), and Picture, Frame generation and Options. Each of these three opens its own menu, with a side branch for each group of choices. Properties in that menu opens the settings panel.
 - **Control center:** the Media Enhancement app in the Start menu. It also shows the live status of the playing video.
@@ -65,6 +67,27 @@ The settings can be changed in three places. They all change the same settings, 
 <img src="docs/images/settings-panel.png" alt="The settings panel, which Properties opens from the menu" width="562">
 
 The panel's status box shows live figures while a video plays. The pictures of the control center and the settings panel were taken with version 1.6.2 with no video playing, so the status box is empty. They show the Movie profile with its default levels and frame generation at 4×.
+
+### Choose the frame rate
+
+Frame generation adds created frames between the video's own frames, so motion looks smoother. You choose how many:
+
+| Choice | What you get |
+|---|---|
+| **Match display** (the default) | Media Enhancement chooses the frame rate for your display. A 24 fps film on a 120 Hz display plays at 5×, which is 120 pictures a second. |
+| **2× to 10×** | Your own multiple of the video's frame rate. 2× turns 24 fps into 48 fps. |
+| **Original rate** | No created frames. |
+
+Where to choose:
+
+1. **Control center or settings panel:** find the row of bars under Frame generation. Click on the row, or drag across it. The left end is Original rate, then 2× to 10×, and the right end is Match display. The figure beside the bars shows your choice.
+2. **MPC-HC menu:** Play › Filters › Media Enhancement › Frame generation, then click the frame rate you want.
+
+In the row of bars, tall bars are the video's frames and short bars are the created frames. Bars turn red when you choose more frames than your display can show; Media Enhancement then shows the highest multiple that fits.
+
+To go back to Match display, click the right end of the row of bars or choose Match display in the menu. **Reset to defaults** also goes back to it, together with every other setting.
+
+What changed: up to version 1.5.5 the frame rate was chosen from a list. Since version 1.5.8 it is the row of bars.
 
 ## Features
 
@@ -78,7 +101,7 @@ The panel's status box shows live figures while a video plays. The pictures of t
 - **Film grain removal and sharpening:**
   - Grain removal uses NVIDIA's effect.
   - Sharpening is the filter's own contrast-adaptive pass. It sharpens edges without halos and leaves grain, noise and flat areas as they are.
-- **Frame generation:** NVIDIA Video Frame Generation at 2× to 10×, matched to the display's refresh rate, or off. The multiples from 7× to 10× are for 240 Hz displays. The quality can be Auto, High, Medium or Low.
+- **Frame generation:** NVIDIA Video Frame Generation, matched to the display's refresh rate (the default), at 2× to 10×, or off; see [Choose the frame rate](#choose-the-frame-rate). The multiples from 7× to 10× are for 240 Hz displays. The quality can be Auto, High, Medium or Low.
 - **Scene cuts and fast motion:** at a scene cut, and where the picture changes too fast for clean in-between frames, the filter shows source frames instead of generated ones.
 - **Bars and text that change in place:** at High quality, where something changes in place and the motion does not explain it, such as the bars of an audio waveform, the filter shows the nearer source frame instead of generated ones. It does this only when the change covers at most a tenth of the picture; on larger changes, such as water spray, NVIDIA's generated frames measured better.
 - **Adjust to the GPU automatically:**
@@ -109,7 +132,7 @@ Use Settings › Apps › Installed apps › Media Enhancement › Uninstall, or
 The browser extension enhances video that plays in a web page:
 
 - **Upscaling:** it enlarges the picture to the size the video is shown at on your screen, up to 3840×2160 or a smaller size you choose (2560×1440 or 1920×1080), and sharpens it. The quality can be Fast (bilinear, the least work for the graphics card), Standard (Catmull-Rom, the default) or High (edge-adaptive, AMD FidelityFX Super Resolution 1 EASU).
-- **Frame generation:** it adds generated in-between frames, 2× to 10× or matched to your display, never more pictures than your display's refresh rate. Match display, the default, generates enough frames for a new picture on every refresh, 5× for 24 or 25 fps video on a 120 Hz display, and none when a frame lasts less than 1.75 refreshes (50 fps video on a 60 Hz display, for example). At a scene cut it shows the two shots one after the other instead of blending them. It follows fast tickers, sliding titles, thin objects and bars, and where something changes in place and the motion does not explain it, such as the bars of an audio waveform, it shows the video's own frames.
+- **Frame generation:** it adds generated in-between frames, 2× to 10× or matched to your display, never more pictures than your display's refresh rate. Match display, the default, generates enough frames for a new picture on every refresh, 5× for 24 or 25 fps video on a 120 Hz display, and none when a frame lasts less than 1.75 refreshes (50 fps video on a 60 Hz display, for example). At a scene cut it shows the two shots one after the other instead of blending them. It follows fast tickers, sliding titles, thin objects and bars, and where something changes in place and the motion does not explain it, such as the bars of an audio waveform, it shows the video's own frames. Since 1.5.2, what a moving object hides or uncovers between two frames is drawn from the frame that shows it, where the object's own motion is followed, so the halo around objects that move across the picture is smaller.
 - **Picture controls:** brightness, contrast, saturation and sharpness. Sharpness turns red above the strongest setting that kept edges and flat areas within the measured limits on the test films: 90 % with Fast upscaling, 80 % with Standard and 60 % with High. Its default is 80 %, or 60 % with High.
 - **Frame rate on the toolbar button:** while the extension enhances a video, its toolbar button shows the frame rate. On blue, it is the pictures a second the extension draws; on grey, the video's own frame rate while the extension shows the video as it is; 0 while the video is paused or loading.
 
@@ -119,25 +142,32 @@ It runs on your graphics card through WebGPU, inside the page. It does not use M
 
 ![The extension's popup over a video playing in Chrome](docs/images/extension.png)
 
-The pictures were taken with version 1.5.0, which has the same popup as 1.5.1. The popup:
+The pictures were taken with version 1.5.2. The popup:
 
 <img src="docs/images/extension-popup.png" alt="The extension's popup" width="360">
 
 ### Install the extension
 
 - **Chrome, Edge or Brave:**
-  1. Download `Media-Enhancement-Browser-1.5.1-Chrome-Edge-Brave.zip` and unzip it to a folder you keep.
+  1. Download `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip` and unzip it to a folder you keep. To update from an older version, unzip the new one over the same folder and press the reload arrow on the extension's card.
   2. Open `chrome://extensions` (in Edge, `edge://extensions`; in Brave, `brave://extensions`) and switch on Developer mode.
   3. Choose Load unpacked and select the folder.
-- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). The version there is 1.5.1, the same as for Chrome, Edge and Brave; Mozilla has reviewed it, and Firefox keeps it up to date by itself. The listing is a new add-on: if you installed the older `Media-Enhancement-Browser-1.4.7-Firefox.xpi` from a release here, remove it first on the `about:addons` page (that file does not update by itself). On Windows, restart Firefox once after installing.
+- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). The version there is 1.5.1 until Mozilla has reviewed 1.5.2; Firefox then updates it by itself. The listing is a new add-on: if you installed the older `Media-Enhancement-Browser-1.4.7-Firefox.xpi` from a release here, remove it first on the `about:addons` page (that file does not update by itself). On Windows, restart Firefox once after installing.
 
 ### Use the extension
 
-1. Play a video on a page.
-2. Click the extension's icon and move the slider at the top to **On**, or press Alt+Shift+E.
-3. Set upscaling (off, or up to 1080p, 1440p or 4K) and its quality, frame generation (off, 2× to 10×, or Match display, the default, which chooses the multiple for your display's refresh rate) and the picture controls if you like. They are all sliders: click where you want it, or drag it. Reset brings the picture controls back. The popup shows the video's size and frame rate and what is shown on the screen.
+1. Play a video on a page. With **Auto** (the default) the extension switches on by itself when the video plays with its sound on.
+2. To switch it on or off yourself, click the extension's icon and move the slider at the top to **On** or **Off**, or press Alt+Shift+E.
+3. Change the settings in the popup if you like. They apply straight away:
+   - **Frame rate:** leave **Match display** switched on (the default) and the extension chooses the frame rate for your display. To choose it yourself, move the **Frame rate** slider: Off, or 2× to 10×. **Reset** beside Frame generation goes back to Match display.
+   - **Upscaling:** off, or up to 1080p, 1440p or 4K, and its quality.
+   - **Picture:** brightness, contrast, saturation and sharpness. **Reset** beside Picture brings these four back.
 
-The extension switches on by itself (**Auto**, the default): when you install it, the browser asks you to let it access all sites. It then switches on when a video plays with its sound on, on any site. It leaves muted videos alone until you switch their sound on, and it also leaves small videos and short previews alone. If you switch it off in a tab, it stays off there until the tab shows another page. Move the slider at the top to **Off** or **On** to switch Auto off, and to **Auto** to switch it on again.
+The sliders work by clicking where you want the knob, or by dragging it. While a video is enhanced, the large figure is the frame rate shown on your screen, and the row of bars shows the video's frames (tall) and the created frames (short). Under the cards, the popup shows the video's size and frame rate and what is shown on the screen.
+
+What changed in 1.5.2: before, the frame rate was chosen by clicking on the row of bars, with Match display at its right end (versions 1.5.0 and 1.5.1), and before that from a list. Now Match display is a switch, the frame rate has a slider with a knob, and Reset goes back to Match display.
+
+**Auto**, the default: when you install the extension, the browser asks you to let it access all sites. It then switches on when a video plays with its sound on, on any site. It leaves muted videos alone until you switch their sound on, and it also leaves small videos and short previews alone. If you switch it off in a tab, it stays off there until the tab shows another page. Move the slider at the top to **Off** or **On** to switch Auto off, and to **Auto** to switch it on again.
 
 The extension shows fewer generated frames than you chose when your display's refresh rate cannot show them. When playback would not stay smooth, it steps down for a while: fewer generated frames first, then no upscaling, then the video as it is.
 
@@ -174,7 +204,7 @@ A preview. It converts a video file to a new file with the same enhancements (up
 
 - **Preview before converting.** The original frame is on the left and the enhanced frame on the right. Move the seek bar to any scene, zoom in with the mouse wheel (up to 64×) and drag to move the picture. "Show a generated frame" shows a frame made by frame generation.
 - **Split view** shows one picture with a divider you can drag between the original and the enhanced side.
-- **Choose the result:** a preset (the only list), or your own settings: the size, frame rate, upscaling, grain removal, sharpening, codec and quality are sliders, and best motion quality, MP4 format, faster encoding and saving beside each video are switches. **Save as** keeps your own combination as a preset; **Delete** removes it.
+- **Choose the result:** a preset (the only list), or your own settings: the size, upscaling, grain removal, sharpening, codec and quality are sliders, the frame rate is chosen on its row of bars (click on the row or drag across it: Keep the video's own rate, 48, 50, 60, 120 or 240 fps, or Double), and best motion quality, MP4 format, faster encoding and saving beside each video are switches. **Save as** keeps your own combination as a preset; **Delete** removes it.
 - **Anime:** switch on Anime or cartoons, and drawings that are held for two or three frames are filled with generated frames.
 - **Trim:** "Start here" and "End here" convert only part of a video.
 - **Estimates:** "Preview 10 s" converts ten seconds from the seek bar's position and estimates the size and time of the whole conversion.
