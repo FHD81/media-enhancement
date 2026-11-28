@@ -27,7 +27,7 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.6.2.exe`. It can also install the converter.
+- **MPC-HC:** `Media-Enhancement-Setup-1.6.3.exe`. It can also install the converter.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -43,7 +43,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 
-**Frame rate:** **Match display** (the default) chooses it for your display, for example 5× for a 24 fps film on a 120 Hz display. To choose Original rate or 2× to 10× yourself, click or drag on the row of bars under Frame generation (its right end is Match display), or use the Frame generation menu in MPC-HC. **Reset to defaults** goes back to Match display. *(Before 1.5.8, this was a list.)*
+**Frame rate:** **Match display** is on by default and chooses it for your display, for example 5× for a 24 fps film on a 120 Hz display. To choose Original rate or 2× to 10× yourself, move the **Frame rate** slider under it. To go back, switch Match display on, or press **Reset** in the Media Enhancement app. The same choices are in the Frame generation menu in MPC-HC. *(New in 1.6.3: before, you clicked on a row of bars.)*
 
 ## Features
 
