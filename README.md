@@ -36,7 +36,7 @@ Media Enhancement is an independent project. It is not affiliated with, sponsore
 All are in the [latest release](../../releases/latest), whose notes list the SHA-256 checksums.
 
 - **For MPC-HC:** the installer, `Media-Enhancement-Setup-1.6.2.exe`. It can also install the converter (an option in Setup). See [Converter](#converter).
-- **For Chrome, Edge, Brave and Firefox:** the extension. For Chrome, Edge and Brave it is `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip`. For Firefox, install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Version 1.5.2 has been sent to Mozilla for review; until it is approved, the listing gives 1.5.1. See [Browser extension](#browser-extension).
+- **For Chrome, Edge, Brave and Firefox:** the extension. For Chrome, Edge and Brave it is `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip`. For Firefox, install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) (version 1.5.2, reviewed by Mozilla). See [Browser extension](#browser-extension).
 
 ## Requirements
 
@@ -152,7 +152,7 @@ The pictures were taken with version 1.5.2. The popup:
   1. Download `Media-Enhancement-Browser-1.5.2-Chrome-Edge-Brave.zip` and unzip it to a folder you keep. To update from an older version, unzip the new one over the same folder and press the reload arrow on the extension's card.
   2. Open `chrome://extensions` (in Edge, `edge://extensions`; in Brave, `brave://extensions`) and switch on Developer mode.
   3. Choose Load unpacked and select the folder.
-- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). The version there is 1.5.1 until Mozilla has reviewed 1.5.2; Firefox then updates it by itself. The listing is a new add-on: if you installed the older `Media-Enhancement-Browser-1.4.7-Firefox.xpi` from a release here, remove it first on the `about:addons` page (that file does not update by itself). On Windows, restart Firefox once after installing.
+- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). The version there is 1.5.2, the same as for Chrome, Edge and Brave; Mozilla has reviewed it, and Firefox keeps it up to date by itself. The listing is a new add-on: if you installed the older `Media-Enhancement-Browser-1.4.7-Firefox.xpi` from a release here, remove it first on the `about:addons` page (that file does not update by itself). On Windows, restart Firefox once after installing.
 
 ### Use the extension
 
