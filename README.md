@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/1b4fbe3c-7299-45dd-8be0-74865614be87
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.6.3.exe`. It can also install the converter.
+- **MPC-HC:** `Media-Enhancement-Setup-1.6.4.exe`. It can also install the converter.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.4-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -58,12 +58,13 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 - **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays), or matched to your display.
 - **Grain removal and sharpening.** The sharpening adds no halos. For the cleanest result on a grainy film, the converter's grain removal compares each frame with its neighbours.
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
+- **Interlaced video:** turn on software deinterlacing (YADIF or BWDIF) in LAV Video's settings, and Media Enhancement enhances the deinterlaced frames.
 - **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
 - **Fits your GPU:** chooses the best settings within a GPU budget you set. Switch this off to play exactly what you chose.
 - **Status:** shows what holds frame generation back, for example the display's refresh rate.
 - **Experimental**, off by default: native D3D11 decoding.
 
-**Not enhanced:** interlaced video (your renderer deinterlaces it as before), very small or very large video, and HDR unless Enhance HDR video is on. To uninstall, use Settings › Apps › Installed apps; MPC-HC stays unless you choose to remove it.
+**Not enhanced:** interlaced video that LAV Video does not deinterlace (your renderer deinterlaces it as before), very small or very large video, and HDR unless Enhance HDR video is on. To uninstall, use Settings › Apps › Installed apps; MPC-HC stays unless you choose to remove it.
 
 https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
