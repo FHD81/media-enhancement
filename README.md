@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/1b4fbe3c-7299-45dd-8be0-74865614be87
 
 ## Your renderer stays
 
-- Media Enhancement sits between LAV Video and the renderer; the renderer still shows the picture, with its own settings, HDR handling and presentation. Tested with MPC Video Renderer (frames reach it on the GPU, without a copy) and MPC-HC's EVR custom presenter. madVR has not been tested yet.
+- Media Enhancement sits between LAV Video and the renderer; the renderer still shows the picture, with its own settings, HDR handling and presentation. Tested with MPC Video Renderer and madVR (frames reach both on the GPU, without a copy) and with MPC-HC's EVR custom presenter.
 - **Size:** **Fit the display** (the default) enlarges the video to your display with NVIDIA Video Super Resolution (bicubic where the tests found that better). **Original size** leaves scaling to your renderer; frame generation and grain removal still apply.
 
 ## Frame generation is optional
@@ -27,7 +27,8 @@ https://github.com/user-attachments/assets/1b4fbe3c-7299-45dd-8be0-74865614be87
 ## HDR
 
 - By default, HDR10 and HLG video goes from LAV straight to your renderer, untouched: it plays as without Media Enhancement, and your renderer's HDR passthrough or tone mapping works as before.
-- **Enhance HDR video** (experimental; in the Media Enhancement app, or Play › Filters › Media Enhancement › Options) adds frame generation, grain removal and upscaling to HDR10 and HLG. The picture stays 10-bit HDR and the HDR metadata goes along with every frame. Tested in MPC-HC with MPC Video Renderer: a 4K HDR10 test clip at 24 fps played at 120 fps on an RTX 5060. It stays off by default until its picture has been measured on real HDR films.
+- **Enhance HDR video** (experimental; in the Media Enhancement app, or Play › Filters › Media Enhancement › Options) adds frame generation, grain removal and upscaling to HDR10 and HLG. The picture stays 10-bit HDR and the HDR metadata goes along with every frame. On an RTX 5060, a 4K HDR10 video at 24 fps plays at 60 fps with MPC Video Renderer or madVR: at 120 fps the renderer did not show every frame, so Media Enhancement lowered the rate by itself.
+- **Measured on three of Netflix's open HDR films** (Sol Levante, Chimera, Meridian): frame generation on HDR gives the same picture as on SDR, within 0.25 dB. Upscaling HDR came out up to 0.9 dB below upscaling SDR, so Enhance HDR video stays experimental and off by default. A 4K HDR film on a 4K display uses frame generation only.
 - **Dolby Vision** stays with your renderer: profile 5 always goes to it untouched; with Enhance HDR video on, profiles 7 and 8 play as their HDR10 base layer.
 
 ## Download
