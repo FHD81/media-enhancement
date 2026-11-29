@@ -7,28 +7,35 @@
 
 [![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest)
 
-Smoother, sharper video in MPC-HC on PCs with an NVIDIA RTX graphics card: upscaling with NVIDIA Video Super Resolution, film grain removal, sharpening, and frame generation from 2× to 10× or matched to your display. A [converter](#converter) does the same for video files, and a [browser extension](#browser-extension) for video in Chrome, Edge, Brave and Firefox.
+**Frame generation and film grain removal for MPC-HC**, on Windows 10 or 11 with an NVIDIA RTX graphics card. It turns 24 fps films into 60, 120 or 240 fps with NVIDIA Video Frame Generation, takes out film grain, sharpens, and can upscale with NVIDIA Video Super Resolution. It is a filter between LAV Video and your video renderer, not a renderer. A [converter](#converter) does the same for video files, and a [browser extension](#browser-extension) for video in Chrome, Edge, Brave and Firefox, on any graphics card with WebGPU.
 
 https://github.com/user-attachments/assets/1b4fbe3c-7299-45dd-8be0-74865614be87
 
 *Left: the original at 24 fps. Middle and right: Media Enhancement at 60 and 120 fps (the right strip needs a 120 Hz display).*
 
-https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
+## Your renderer stays
 
-*A 720p video enlarged to 4K, shown at 200 %: bicubic left of the divider, Media Enhancement right of it.*
+- Media Enhancement sits between LAV Video and the renderer; the renderer still shows the picture, with its own settings, HDR handling and presentation. Tested with MPC Video Renderer (frames reach it on the GPU, without a copy) and MPC-HC's EVR custom presenter. madVR has not been tested yet.
+- **Size:** **Fit the display** (the default) enlarges the video to your display with NVIDIA Video Super Resolution (bicubic where the tests found that better). **Original size** leaves scaling to your renderer; frame generation and grain removal still apply.
 
-![Three parts of the picture, each as bicubic made it from the 720p video, as Media Enhancement made it, and in the 4K original](docs/images/upscaling-720p-to-4k.png)
+## Frame generation is optional
 
-*Where it gained most: bicubic, Media Enhancement and the 4K original. Over the whole picture, Media Enhancement is 1.4 dB closer to the original than bicubic.*
+- **Match display** is on by default and fills your display's refresh rate, for example 5× for a 24 fps film on a 120 Hz display. To keep the film's own motion, move the **Frame rate** slider to **Original rate**: grain removal, sharpening and upscaling still apply. Or choose 2× to 10× yourself. **Reset** in the Media Enhancement app goes back to Match display; the same choices are in MPC-HC's Frame generation menu.
+- At scene cuts and in very fast motion it shows the film's own frames instead of generated ones.
+- **Ctrl+Shift+E** switches Media Enhancement on and off while a video plays (Ctrl+Alt+E if another program uses it).
 
-![The Media Enhancement control center](docs/images/control-center.png)
+## HDR
+
+- By default, HDR10 and HLG video goes from LAV straight to your renderer, untouched: it plays as without Media Enhancement, and your renderer's HDR passthrough or tone mapping works as before.
+- **Enhance HDR video** (experimental; in the Media Enhancement app, or Play › Filters › Media Enhancement › Options) adds frame generation, grain removal and upscaling to HDR10 and HLG. The picture stays 10-bit HDR and the HDR metadata goes along with every frame. Tested in MPC-HC with MPC Video Renderer: a 4K HDR10 test clip at 24 fps played at 120 fps on an RTX 5060. It stays off by default until its picture has been measured on real HDR films.
+- **Dolby Vision** stays with your renderer: profile 5 always goes to it untouched; with Enhance HDR video on, profiles 7 and 8 play as their HDR10 base layer.
 
 ## Download
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
 - **MPC-HC:** `Media-Enhancement-Setup-1.6.3.exe`. It can also install the converter.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.3-Chrome-Edge-Brave.zip`.
+- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.4-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
@@ -43,20 +50,27 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 
-**Frame rate:** **Match display** is on by default and chooses it for your display, for example 5× for a 24 fps film on a 120 Hz display. To choose Original rate or 2× to 10× yourself, move the **Frame rate** slider under it. To go back, switch Match display on, or press **Reset** in the Media Enhancement app. The same choices are in the Frame generation menu in MPC-HC. *(New in 1.6.3: before, you clicked on a row of bars.)*
+![The Media Enhancement control center](docs/images/control-center.png)
 
 ## Features
 
-- **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
+- **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays), or matched to your display.
+- **Grain removal and sharpening.** The sharpening adds no halos. For the cleanest result on a grainy film, the converter's grain removal compares each frame with its neighbours.
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
-- **Grain removal and sharpening.** The sharpening adds no halos.
-- **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays). At scene cuts and in very fast motion it shows the video's own frames, and at High quality also where something changes in place, such as audio bars.
+- **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
 - **Fits your GPU:** chooses the best settings within a GPU budget you set. Switch this off to play exactly what you chose.
 - **Status:** shows what holds frame generation back, for example the display's refresh rate.
-- **On/off hotkey** to compare: Ctrl+Shift+E (Ctrl+Alt+E if another program uses it).
-- **Experimental**, off by default: HDR video and native D3D11 decoding.
+- **Experimental**, off by default: native D3D11 decoding.
 
-Video plays without enhancement when it is HDR (unless that option is on), interlaced, very small or very large. To uninstall, use Settings › Apps › Installed apps; MPC-HC stays unless you choose to remove it.
+**Not enhanced:** interlaced video (your renderer deinterlaces it as before), very small or very large video, and HDR unless Enhance HDR video is on. To uninstall, use Settings › Apps › Installed apps; MPC-HC stays unless you choose to remove it.
+
+https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
+
+*A 720p video enlarged to 4K, shown at 200 %: bicubic left of the divider, Media Enhancement right of it.*
+
+![Three parts of the picture, each as bicubic made it from the 720p video, as Media Enhancement made it, and in the 4K original](docs/images/upscaling-720p-to-4k.png)
+
+*Where it gained most: bicubic, Media Enhancement and the 4K original. Over the whole picture, Media Enhancement is 1.4 dB closer to the original than bicubic.*
 
 ## Browser extension
 
