@@ -40,7 +40,7 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.6.6.exe`. It can also install the converter.
+- **MPC-HC:** `Media-Enhancement-Setup-1.6.7.exe`. It can also install the converter.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.4-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -61,7 +61,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 ## Features
 
 - **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays), or matched to your display.
-- **Grain removal and sharpening.** Grain removal compares each frame with the frames before it and keeps fine detail. It measures the grain at every brightness level, so it also takes out real film grain, which is stronger in bright areas. Sharpening raises fine detail with no halos and leaves grain alone.
+- **Grain removal and sharpening.** Grain removal compares each frame with the frames before it and keeps fine detail. It measures the grain at every brightness level, so it also takes out real film grain, which is stronger in bright areas. At Medium and High, a second step cleans the flat parts of the picture, where grain shows most; **Ultra** goes past the detail limit for the cleanest picture, for very grainy films. Sharpening raises fine detail with no halos and leaves grain alone.
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
 - **Interlaced video:** turn on software deinterlacing (YADIF or BWDIF) in LAV Video's settings, and Media Enhancement enhances the deinterlaced frames.
 - **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
