@@ -13,6 +13,10 @@ https://github.com/user-attachments/assets/fc3dffad-2148-486a-a448-35dfe780c5cb
 
 *A 90-second tour, sound on: fast motion, film grain, HDR and upscaling, each beside the original.*
 
+https://github.com/user-attachments/assets/0fe2a301-76e2-4a37-b1e3-94d3dc721938
+
+*Anime at 120 fps, one minute, sound on: Sol Levante at its own 24 fps and then at 120 fps, and the same moment split down the middle at half speed. This copy plays at 120 fps, so a 120 Hz or faster display shows the difference best. Also [on YouTube](https://youtu.be/2LSaO3P9Gew), at 60 fps.*
+
 ## Your renderer stays
 
 - Media Enhancement sits between LAV Video and the renderer; the renderer still shows the picture, with its own settings, HDR handling and presentation. Tested with MPC Video Renderer and madVR (frames reach both on the GPU, without a copy) and with MPC-HC's EVR custom presenter.
