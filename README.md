@@ -9,13 +9,13 @@
 
 **Frame generation and film grain removal for MPC-HC**, on Windows 10 or 11 with an NVIDIA RTX graphics card. It turns 24 fps films into 60, 120 or 240 fps with NVIDIA Video Frame Generation, takes out film grain, sharpens, and can upscale with NVIDIA Video Super Resolution. It is a filter between LAV Video and your video renderer, not a renderer. A [converter](#converter) does the same for video files, and a [browser extension](#browser-extension) for video in Chrome, Edge, Brave and Firefox, on any graphics card with WebGPU.
 
-https://github.com/user-attachments/assets/fc3dffad-2148-486a-a448-35dfe780c5cb
+https://github.com/user-attachments/assets/dbe06ab7-cee9-4ab2-b23c-7be3d4e8ba22
 
-*A 90-second tour, sound on: fast motion, film grain, HDR and upscaling, each beside the original.*
+*Under a minute, sound on: smoother motion, a cleaner picture and a sharper one, each beside the original. 120 fps here, best on a 120 Hz or faster display; [in 4K on YouTube](https://youtu.be/lxDA9dlAr_A) at 60 fps.*
 
-https://github.com/user-attachments/assets/0fe2a301-76e2-4a37-b1e3-94d3dc721938
+https://github.com/user-attachments/assets/6bc2cf64-2118-41d8-87b4-fc01a6df0cc5
 
-*Anime at 120 fps, one minute, sound on: Sol Levante at its own 24 fps and then at 120 fps, and the same moment split down the middle at half speed. This copy plays at 120 fps, so a 120 Hz or faster display shows the difference best. Also [on YouTube](https://youtu.be/2LSaO3P9Gew), at 60 fps.*
+*Anime, under a minute, sound on: Sol Levante at its own 24 fps and then at 120 fps, slowed down side by side, and 720p anime enlarged to 4K. 120 fps here; [in 4K on YouTube](https://youtu.be/pabxVnIvfc8) at 60 fps.*
 
 ## Your renderer stays
 
