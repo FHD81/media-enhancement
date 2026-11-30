@@ -71,9 +71,9 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 
 **Not enhanced:** interlaced video that LAV Video does not deinterlace (your renderer deinterlaces it as before), very small or very large video, and HDR while Enhance HDR video is off. To uninstall, use Settings › Apps › Installed apps; MPC-HC stays unless you choose to remove it.
 
-https://github.com/user-attachments/assets/9a7e169b-1d57-4f18-b7f7-4c674f592196
+https://github.com/user-attachments/assets/8b7690f7-2477-4c74-a538-8202a28b7e95
 
-*A Trip Down Market Street (1906), a 4K film scan, shown at 200 %: the original left of the divider, grain removal (Medium) right of it.*
+*A Trip Down Market Street (1906), a 4K film scan, shown at 200 %: the original on the left, grain removal Medium in the middle and Ultra on the right (version 1.6.7).*
 
 https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
