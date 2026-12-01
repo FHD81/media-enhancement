@@ -115,6 +115,37 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 - **`dis_flow.cpp` licence header:** that file carries OpenCV's earlier 3-clause BSD licence header (Copyright (C) 2000-2008, Intel Corporation; Copyright (C) 2009, Willow Garage Inc.; third-party copyrights are property of their respective owners). The header is reproduced in full in `THIRD-PARTY-NOTICES.txt` inside each extension package.
 - **Source code:** <https://github.com/opencv/opencv>.
 
+## Browser extension: RIFE 4.25 (Practical-RIFE)
+
+- **What:** from 1.5.5 the extension's learned motion runs the network of RIFE 4.25 from Practical-RIFE (after Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi and Shuchang Zhou, "Real-Time Intermediate Flow Estimation for Video Frame Interpolation", ECCV 2022), written anew in WGSL (`engine/learned.js`); `engine/rife425.bin` holds its trained weights, rounded to half precision.
+- **Licence:** MIT, reproduced here and in `THIRD-PARTY-NOTICES.txt` inside each extension package:
+
+```
+MIT License
+
+Copyright (c) 2021 hzwer
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+- **Source code:** <https://github.com/hzwer/Practical-RIFE>.
+
 ## Pictures and video in the README
 
 The film frames in the README's demo video, browser extension picture and converter pictures are from *Tears of Steel*, (CC) Blender Foundation | mango.blender.org, licensed under the Creative Commons Attribution 3.0 licence: <https://creativecommons.org/licenses/by/3.0/>.
