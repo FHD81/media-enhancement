@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 From the [latest release](../../releases/latest) (checksums in its notes):
 
 - **MPC-HC:** `Media-Enhancement-Setup-1.6.7.exe`. It can also install the converter.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.5-Chrome-Edge-Brave.zip`.
+- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.6-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
@@ -103,10 +103,10 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 - With **Auto** (the default) it switches on when a video plays with sound. Click its icon to choose **On** or **Off**, or press Alt+Shift+E.
 - **Frame rate:** Match display (on by default) chooses it for your display. Move the **Frame rate** slider to choose Off or 2× to 10× yourself; **Reset** goes back to Match display.
 - Its frame generation keeps the halo small around objects that move across the picture: what a moving object covers or uncovers is drawn from the frame that shows it.
-- **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a third of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 5 seconds after each start while it gets ready.
+- **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a quarter of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 4 seconds after each start while it gets ready.
 - **Upscaling** to 1080p, 1440p or 4K, and **brightness, contrast, saturation and sharpness**.
 
-**Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer, with WebGPU. Frame generation at 4K needs a fast graphics card; Learned motion needs up to 0.8 GB more graphics memory (0.9 GB for 4K video).
+**Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer, with WebGPU. Frame generation at 4K needs a fast graphics card; Learned motion needs up to 0.5 GB more graphics memory (0.9 GB for 4K video).
 
 **Not enhanced:** copy-protected video, video from another site that does not allow it, video files from your computer, HDR video and video in embedded frames. With frame generation on, the picture is about one video frame late (about 42 ms at 24 fps), and with Learned motion two (about 83 ms); the sound is not changed.
 
