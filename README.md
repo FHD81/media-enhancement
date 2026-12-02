@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 From the [latest release](../../releases/latest) (checksums in its notes):
 
 - **MPC-HC:** `Media-Enhancement-Setup-1.6.7.exe`. It can also install the converter.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.6-Chrome-Edge-Brave.zip`.
+- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.5.8-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
