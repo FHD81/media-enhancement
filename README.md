@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.7.0.exe`. It can also install the converter.
+- **MPC-HC:** `Media-Enhancement-Setup-1.7.1.exe`. It can also install the converter.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.1-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -69,7 +69,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
 - **Interlaced video:** turn on software deinterlacing (YADIF or BWDIF) in LAV Video's settings, and Media Enhancement enhances the deinterlaced frames.
 - **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
-- **Fits your GPU:** chooses the best settings within a GPU budget you set. It measures what each frame generation quality costs on your graphics card and keeps it, so the settings show what fits on your PC. Switch this off to play exactly what you chose.
+- **Fits your GPU:** chooses the best settings within a GPU budget you set. Setup measures what each frame generation quality costs on your graphics card, playback keeps it up to date, and the settings show what fits on your PC. Switch this off to play exactly what you chose.
 - **Status:** shows what holds frame generation back, for example the display's refresh rate.
 - **Native D3D11 decoding** (on by default): frames stay on the graphics card from LAV Video's decoder through Media Enhancement to your renderer, without a copy through system memory.
 
