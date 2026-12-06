@@ -120,7 +120,7 @@ A preview: it converts video files with the same enhancements, so the result pla
 
 ![The converter's window: the original and the enhanced frame with a divider, a seek bar and the list of videos](docs/images/converter.png)
 
-*Shown: version 0.6.10.*
+*Shown: version 0.6.11 with the 4K at 120 fps preset.*
 
 - Compare the original and the enhanced frame side by side or with a divider, and zoom in.
 - Use a preset, or choose the size, upscaling, grain removal, sharpening, frame rate (Keep, 48 to 240 fps, or Double), codec and quality.
