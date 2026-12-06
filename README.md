@@ -44,8 +44,8 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.7.1.exe`. It can also install the converter.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.1-Chrome-Edge-Brave.zip`.
+- **MPC-HC:** `Media-Enhancement-Setup-1.7.2.exe`. It can also install the converter.
+- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.2-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
@@ -59,17 +59,18 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 1. Run the installer. It is not code-signed, so Windows may warn; continue only if you downloaded it here. To add the converter, tick **Media Enhancement Converter** in Setup.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
+4. **Updates:** from 1.7.2 the Media Enhancement app checks GitHub for a newer version, at most once a day, and the player shows a notice once for each new version. **Install** in the app downloads it, checks it against the release's checksums and starts Setup, which keeps your settings. The check only asks GitHub (api.github.com) for the latest release; to stop it, clear **Check for updates automatically** in the app.
 
 ![The Media Enhancement control center](docs/images/control-center.png)
 
 ## Features
 
-- **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays), or matched to your display.
+- **Frame generation** with NVIDIA Video Frame Generation, 2× to 10× (7× to 10× for 240 Hz displays), or matched to your display. With **High** chosen and a rate where High for every frame does not fit, the frames nearest the middle of each pair are made at High and the others at Medium, both at once on the graphics card.
 - **Grain removal and sharpening.** Grain removal compares each frame with the frames before it and keeps fine detail. It measures the grain at every brightness level, so it also takes out real film grain, which is stronger in bright areas. At Medium and High, a second step cleans the flat parts of the picture, where grain shows most; **Ultra** goes past the detail limit for the cleanest picture, for very grainy films. Sharpening raises fine detail with no halos and leaves grain alone.
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
 - **Interlaced video:** turn on software deinterlacing (YADIF or BWDIF) in LAV Video's settings, and Media Enhancement enhances the deinterlaced frames.
 - **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
-- **Fits your GPU:** chooses the best settings within a GPU budget you set. Setup measures what each frame generation quality costs on your graphics card, playback keeps it up to date, and the settings show what fits on your PC. Switch this off to play exactly what you chose.
+- **Fits your GPU:** chooses the best settings within a GPU budget you set (up to 100 %). Setup measures what each frame generation quality costs on your graphics card, playback keeps it up to date, and the settings show what fits on your PC. Switch this off to play exactly what you chose.
 - **Status:** shows what holds frame generation back, for example the display's refresh rate.
 - **Native D3D11 decoding** (on by default): frames stay on the graphics card from LAV Video's decoder through Media Enhancement to your renderer, without a copy through system memory.
 
@@ -97,6 +98,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
 - **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). On Windows, restart Firefox once.
+- **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
 
@@ -110,7 +112,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 **Not enhanced:** copy-protected video, video from another site that does not allow it, video files from your computer, HDR video and video in embedded frames. With frame generation on, the picture is about one video frame late (about 42 ms at 24 fps), and with Learned motion two (about 83 ms); the sound is not changed.
 
-**Privacy:** the extension runs only on your computer and collects or sends no data. Auto needs access to all sites to notice playing videos; you can take that back in the browser's extension settings.
+**Privacy:** the extension runs only on your computer and collects no data. The Chrome, Edge and Brave copy asks GitHub (api.github.com) for the latest release at most once a day and sends nothing else. Auto needs access to all sites to notice playing videos; you can take that back in the browser's extension settings.
 
 ## Converter
 
