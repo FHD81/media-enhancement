@@ -44,7 +44,8 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 From the [latest release](../../releases/latest) (checksums in its notes):
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.7.2.exe`. It can also install the converter.
+- **MPC-HC:** `Media-Enhancement-Setup-1.7.6.exe`. It can also install the converter.
+- **Converter:** `Media-Enhancement-Converter-Setup-0.7.2.exe`, its own Setup. Media Enhancement's Setup and app download it for you; you need this file only to install the converter on its own.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.2-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -56,7 +57,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 
 ## Install and use
 
-1. Run the installer. It is not code-signed, so Windows may warn; continue only if you downloaded it here. To add the converter, tick **Media Enhancement Converter** in Setup.
+1. Run the installer. It is not code-signed, so Windows may warn; continue only if you downloaded it here. With **Media Enhancement Converter** ticked, Setup also downloads the converter's own Setup from the release, checks it and installs it; the app's **Get the converter** button does the same later.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 4. **Updates:** from 1.7.2 the Media Enhancement app checks GitHub for a newer version, at most once a day, and the player shows a notice once for each new version. **Install** in the app downloads it, checks it against the release's checksums and starts Setup, which keeps your settings. The check only asks GitHub (api.github.com) for the latest release; to stop it, clear **Check for updates automatically** in the app.
@@ -70,7 +71,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 - **Upscaling** with NVIDIA Video Super Resolution, up to 8K.
 - **Interlaced video:** turn on software deinterlacing (YADIF or BWDIF) in LAV Video's settings, and Media Enhancement enhances the deinterlaced frames.
 - **Profiles:** Auto chooses Movie, TV or Anime levels for each video. Save your own as custom profiles.
-- **Fits your GPU:** chooses the best settings within a GPU budget you set (up to 100 %). Setup measures what each frame generation quality costs on your graphics card, playback keeps it up to date, and the settings show what fits on your PC. Switch this off to play exactly what you chose.
+- **Fits your GPU:** chooses the best settings within a GPU budget you set (up to 100 %). Setup measures what each effect costs on your graphics card (upscaling, grain removal, sharpening, frame generation and the copies to and from the card), and the settings show what fits on your PC. Switch this off to play exactly what you chose.
 - **Status:** shows what holds frame generation back, for example the display's refresh rate.
 - **Native D3D11 decoding** (on by default): frames stay on the graphics card from LAV Video's decoder through Media Enhancement to your renderer, without a copy through system memory.
 
@@ -116,15 +117,17 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 ## Converter
 
-A preview: it converts video files with the same enhancements, so the result plays anywhere. Install it with Setup (the Media Enhancement Converter option).
+It converts video files with the same enhancements, so the result plays anywhere, and restores old and damaged video. It has its own Setup (`Media-Enhancement-Converter-Setup-0.7.2.exe`), which installs it to Program Files with its own entry in Apps; Media Enhancement's Setup and app can download and install it for you. It carries only the NVIDIA files it uses.
 
 ![The converter's window: the original and the enhanced frame with a divider, a seek bar and the list of videos](docs/images/converter.png)
 
-*Shown: version 0.6.11 with the 4K at 120 fps preset.*
+*Shown: version 0.7.2 with the 60 fps preset.*
 
-- Compare the original and the enhanced frame side by side or with a divider, and zoom in.
-- Use a preset, or choose the size, upscaling, grain removal, sharpening, frame rate (Keep, 48 to 240 fps, or Double), codec and quality.
-- Trim, convert 10 seconds to estimate the size and time, and use the anime mode for drawn animation.
+- **Presets:** 60, 120 and 240 fps, Anime 60, 120 and 240, Clean grain, Recover (compressed web copies) and VHS, each at the video's own size, 1080p, 1440p or 4K; or choose the size, upscaling, grain removal, sharpening, frame rate (Keep, 48 to 240 fps, or Double), codec and quality yourself.
+- **Restoration:** compression cleanup, cropping of black bars and a tape's noisy edges, a colour and level fix for faded blacks and colour casts, and stabilizing on NVIDIA's optical flow. Interlaced video is deinterlaced (automatically, or by the field order you choose), and 4:3 video is kept, put in a 16:9 frame or cropped.
+- **HDR:** kept as it is, SDR made HDR10 with NVIDIA TrueHDR, or HDR made SDR.
+- **Formats:** MKV, MP4, MOV and WebM; HEVC, AV1, H.264, ProRes and FFV1; sound kept or as AAC, Opus or FLAC, with noise cleanup, clearer voices and even loudness if you like.
+- **Workflow:** a target file size, a watch folder, resume after a stop, a before-and-after video, and a preview you can pan and zoom, side by side or with a divider. Trim, and convert 10 seconds to estimate the size and time.
 - `MediaEnhancementConvert.exe` is the same engine for the command line. It includes FFmpeg 9.0 (LGPL 3).
 
 ## Licence and credits
