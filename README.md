@@ -46,7 +46,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 
 - **MPC-HC:** `Media-Enhancement-Setup-1.7.6.exe`. It can also install the converter.
 - **Converter:** `Media-Enhancement-Converter-Setup-0.7.2.exe`, its own Setup. Media Enhancement's Setup and app download it for you; you need this file only to install the converter on its own.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.2-Chrome-Edge-Brave.zip`.
+- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.3-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
