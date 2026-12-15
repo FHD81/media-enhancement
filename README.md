@@ -7,7 +7,9 @@
 
 [![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest)
 
-**Frame generation and film grain removal for MPC-HC**, on Windows 10 or 11 with an NVIDIA RTX graphics card. It turns 24 fps films into 60, 120 or 240 fps with NVIDIA Video Frame Generation, takes out film grain, sharpens, and can upscale with NVIDIA Video Super Resolution. It is a filter between LAV Video and your video renderer, not a renderer. A [converter](#converter) does the same for video files, and a [browser extension](#browser-extension) for video in Chrome, Edge, Brave and Firefox, on any graphics card with WebGPU.
+**Media Enhancement makes video smoother and sharper in MPC-HC** on Windows 10 and 11 with an NVIDIA RTX graphics card. It uses NVIDIA Video Frame Generation to bring 24 fps films up to 60, 120 or 240 fps. It can also reduce film grain, sharpen details and upscale video with NVIDIA Video Super Resolution. It works between LAV Video and your existing renderer.
+
+[Player Setup](#download) and the [standalone converter](#converter) are separate downloads. Select **Media Enhancement Converter** during setup to download it from GitHub, or add it later from the control center. For video on the web, the [browser extension](#browser-extension) works in Chrome, Edge, Brave and Firefox on any graphics card with WebGPU support.
 
 https://github.com/user-attachments/assets/dbe06ab7-cee9-4ab2-b23c-7be3d4e8ba22
 
