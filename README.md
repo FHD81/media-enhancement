@@ -42,10 +42,10 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-From the [latest release](../../releases/latest) (checksums in its notes):
+Choose the component you need from the [latest GitHub release](../../releases/latest). Verify the file against the SHA-256 checksums before running it.
 
-- **MPC-HC:** `Media-Enhancement-Setup-1.7.6.exe`. It can also install the converter.
-- **Converter:** `Media-Enhancement-Converter-Setup-0.7.2.exe`, its own Setup. Media Enhancement's Setup and app download it for you; you need this file only to install the converter on its own.
+- **Player for MPC-HC** — `Media-Enhancement-Setup-1.7.6.exe` contains the player components. The converter installer is a separate download.
+- **Converter only** — `Media-Enhancement-Converter-Setup-0.7.2.exe` installs independently. You can use it without installing the player.
 - **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.3-Chrome-Edge-Brave.zip`.
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
@@ -57,7 +57,7 @@ From the [latest release](../../releases/latest) (checksums in its notes):
 
 ## Install and use
 
-1. Run the installer. It is not code-signed, so Windows may warn; continue only if you downloaded it here. With **Media Enhancement Converter** ticked, Setup also downloads the converter's own Setup from the release, checks it and installs it; the app's **Get the converter** button does the same later.
+1. Run the player installer from [GitHub Releases](../../releases/latest). Windows may warn because the installer is unsigned. Leave **Media Enhancement Converter** unchecked for a player-only installation. To install both, select it and Setup will fetch the matching converter from GitHub and verify its checksum. You can also choose **Get the converter** in the control center later.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 4. **Updates:** from 1.7.2 the Media Enhancement app checks GitHub for a newer version, at most once a day, and the player shows a notice once for each new version. **Install** in the app downloads it, checks it against the release's checksums and starts Setup, which keeps your settings. The check only asks GitHub (api.github.com) for the latest release; to stop it, clear **Check for updates automatically** in the app.
@@ -117,7 +117,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 ## Converter
 
-It converts video files with the same enhancements, so the result plays anywhere, and restores old and damaged video. It has its own Setup (`Media-Enhancement-Converter-Setup-0.7.2.exe`), which installs it to Program Files with its own entry in Apps; Media Enhancement's Setup and app can download and install it for you. It carries only the NVIDIA files it uses.
+The standalone converter applies enhancements to video files and can restore old or damaged footage. It has its own installer, Start menu entry and Windows uninstall option. If you already downloaded both installers, keep them together in the same folder. Player Setup can use the matching local converter installer after verifying its checksum.
 
 ![The converter's window: the original and the enhanced frame with a divider, a seek bar and the list of videos](docs/images/converter.png)
 
