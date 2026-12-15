@@ -49,7 +49,7 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 - [**Player 1.8.2 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Setup-1.8.2.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
 - [**Standalone Converter 0.7.4**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Converter-Setup-0.7.4.exe) (350 MB) has its own installer and works without the player.
 - [**Browser extension 1.6.8 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Chrome-Edge-Brave.zip)
-- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
+- [**Firefox 1.6.8, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
 ## Requirements
 
@@ -93,6 +93,8 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
+[What changed in Firefox 1.6.8](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) — Scrolling text and chat stay better aligned, fast 4K video uses less graphics memory at startup, and moving objects show fewer false outlines in 4K. Fine details can still soften in complex scenes. No new permissions are required.
+
 Upscaling, frame generation and picture controls for video in web pages. It runs on the graphics card through WebGPU, so it does not need an NVIDIA card.
 
 ![The extension's popup over a video playing in Chrome](docs/images/extension.png)
@@ -100,7 +102,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox:** install it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
