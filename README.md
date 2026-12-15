@@ -44,11 +44,11 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). Verify the file against the SHA-256 checksums before running it.
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/SHA256SUMS.txt).
 
-- **Player for MPC-HC** — `Media-Enhancement-Setup-1.7.6.exe` contains the player components. The converter installer is a separate download.
-- **Converter only** — `Media-Enhancement-Converter-Setup-0.7.2.exe` installs independently. You can use it without installing the player.
-- **Chrome, Edge, Brave:** `Media-Enhancement-Browser-1.6.3-Chrome-Edge-Brave.zip`.
+- [**Player 1.8.2 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Setup-1.8.2.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.4**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Converter-Setup-0.7.4.exe) (350 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.8 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Chrome-Edge-Brave.zip)
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/).
 
 ## Requirements
