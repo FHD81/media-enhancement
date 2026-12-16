@@ -44,16 +44,16 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/SHA256SUMS.txt).
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/SHA256SUMS.txt).
 
-- [**Player 1.8.5 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Setup-1.8.5.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.20 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Browser-1.6.20-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.6 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Setup-1.8.6.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.20 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.20-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
-## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.5)
+## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.6)
 
-- **Player 1.8.5** fixes the misleading administrator warning in [Repair MPC-HC](https://github.com/FHD81/media-enhancement/issues/6). If the app started with elevated rights, it now uses standard user permissions to repair a writable `mpc-hc64.ini`. You can keep your existing settings.
+- **Player 1.8.6** adds optional [experimental RTX 20 and 30 Series profiles](#experimental-rtx-20-and-30-series-profiles) for MPC-HC. The player still includes the [MPC-HC repair fix from 1.8.5](https://github.com/FHD81/media-enhancement/issues/6).
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
 - **Browser 1.6.20 for Chrome, Edge and Brave** detects videos inside permitted embedded players. The signed Firefox extension stays at 1.6.19.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
@@ -64,11 +64,18 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 - An NVIDIA RTX 20 series card or newer, with a current driver. Live NVIDIA Video Frame Generation in MPC-HC requires an RTX 40 or 50 series card.
 - MPC-HC 2.8 or newer. Setup downloads and installs MPC-HC and the Visual C++ runtime if they are missing.
 
-### Next update preview for RTX 20 and 30 series
+### Experimental RTX 20 and 30 Series profiles
 
-We’ve implemented **experimental performance profiles** for RTX 20 and 30 series GPUs in the development build. The app uses the GPU model, free memory, load and temperature to adjust preview quality. In our simulations, it selected Performance for the RTX 2060 and 3050 Laptop and Balanced for the RTX 2080 Ti, 3060 and 3080. All 54 separate frame-timing checks passed. **Verification on physical RTX 20 and 30 series cards is still pending.**
+Player 1.8.6 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
-The development build also supports offline 2× and 4× interpolation in Guided conversion using the [NVIDIA Optical Flow SDK](https://developer.nvidia.com/opticalflow/download). We tested those exports on an RTX 5090.
+- **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
+- **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
+
+The player keeps any lower budget you set. It selects the profile locally using the GPU model, available memory and, when available, load and temperature. In simulation, an RTX 3080 selected Balanced with resources available and switched to Performance under load. **Testing on physical RTX 20 and 30 Series cards is still pending.**
+
+These profiles do not enable live 2× to 10× frame generation on those cards. See [NVIDIA’s Video Effects SDK support table](https://docs.nvidia.com/maxine/vfx/latest/WindowsVFXSDK/PerformanceReference.html).
+
+Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.nvidia.com/opticalflow/download) is still in development for Guided conversion. We tested those exports on an RTX 5090. Converter 0.7.5 does not include this feature.
 
 ## Install and use
 
@@ -79,7 +86,7 @@ The development build also supports offline 2× and 4× interpolation in Guided 
 
 ### Upgrading from Player 1.8.2 and Converter 0.7.4
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -121,7 +128,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.5/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
