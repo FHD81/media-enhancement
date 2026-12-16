@@ -44,18 +44,18 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/SHA256SUMS.txt).
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/SHA256SUMS.txt).
 
-- [**Player 1.8.3 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Setup-1.8.3.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.19 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.4 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Setup-1.8.4.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.20 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Browser-1.6.20-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
-## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3)
+## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.4)
 
-- **Player 1.8.3** fixes skipped update checks on first use and in long-running sessions. Incomplete releases trigger a retry. Source-size 4× playback begins generating frames sooner.
-- **Converter 0.7.5** adds an independent updater. Users of 0.7.4 and earlier need to run the new standalone installer once. Converter can preserve HDR or convert PQ and HLG video to SDR.
-- **Browser 1.6.19** improves automatic activation and adjusts frame generation as playback conditions change. The Firefox XPI is signed by Mozilla.
+- **Player 1.8.4** adds [Repair MPC-HC](https://github.com/FHD81/media-enhancement/issues/6) for missing or disabled filter entries and fixes a [CUDA context mismatch](https://github.com/FHD81/media-enhancement/issues/7) that could stop GPU processing on the first frame.
+- **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
+- **Browser 1.6.20 for Chrome, Edge and Brave** detects videos inside permitted embedded players. The signed Firefox extension stays at 1.6.19.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
@@ -67,13 +67,13 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 ## Install and use
 
 1. Run the player installer from [GitHub Releases](../../releases/latest). Windows may warn because the installer is unsigned. Leave **Media Enhancement Converter** unchecked for a player-only installation. To install both, select it and Setup will fetch the matching converter from GitHub and verify its checksum. You can also choose **Get the converter** in the control center later.
-2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
+2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video. If Media Enhancement is missing from **Play › Filters**, close MPC-HC and open the Media Enhancement app. Choose **Repair MPC-HC** if shown. For an INI profile, run the app without elevation and make sure the INI file is writable. Then reopen MPC-HC and play the video again.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 4. **Updates** are checked separately for the player and Converter. The installed apps check GitHub when opened, with 20 hours between successful automatic checks. You can also choose **Check for updates** or turn automatic checks off in either app. Choose **Install** to download and verify the installer, then follow Setup. Close MPC-HC before a player update. Finish conversion jobs and stop watching folders before updating Converter.
 
 ### Upgrading from Player 1.8.2 and Converter 0.7.4
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -115,12 +115,12 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.4/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
 
-- With **Auto** (the default) it switches on when a video plays with sound. Click its icon to choose **On** or **Off**, or press Alt+Shift+E.
+- **Auto** starts when a visible video plays with sound. For a muted video, choose **On** in the popup or press Alt+Shift+E. After updating an unpacked extension, refresh any open video tabs.
 - **Frame rate:** Match display (on by default) chooses it for your display. Move the **Frame rate** slider to choose Off or 2× to 10× yourself; **Reset** goes back to Match display.
 - Its frame generation keeps the halo small around objects that move across the picture: what a moving object covers or uncovers is drawn from the frame that shows it.
 - **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a quarter of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 4 seconds after each start while it gets ready.
@@ -128,7 +128,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 **Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer, with WebGPU. Frame generation at 4K needs a fast graphics card; Learned motion needs up to 0.9 GB more graphics memory (for 1080p and 4K video).
 
-**Not enhanced:** copy-protected video, video from another site that does not allow it, video files from your computer, HDR video and video in embedded frames. With frame generation on, the picture is about one video frame late (about 42 ms at 24 fps), and with Learned motion two (about 83 ms); the sound is not changed.
+**Playback limits** include copy-protected video, players that block access to frames, local video files and HDR video. Chrome, Edge and Brave 1.6.20 can enhance eligible videos in embedded players. Firefox 1.6.19 still needs the video on the main page. Frame generation adds about one video frame of delay to the picture (42 ms at 24 fps), or two frames with Learned motion (83 ms). Audio timing is unchanged.
 
 **Privacy:** the extension runs only on your computer and collects no data. The Chrome, Edge and Brave copy asks GitHub (api.github.com) for the latest release at most once a day and sends nothing else. Auto needs access to all sites to notice playing videos; you can take that back in the browser's extension settings.
 
