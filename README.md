@@ -44,16 +44,16 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/SHA256SUMS.txt).
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/SHA256SUMS.txt).
 
-- [**Player 1.8.8 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Setup-1.8.8.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.21 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Browser-1.6.21-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.9 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Setup-1.8.9.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.21 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.21-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
-## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8)
+## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.9)
 
-- **Player 1.8.8** adds a [Program Files repair](https://github.com/FHD81/media-enhancement/issues/6) for MPC-HC x64 users with an existing `mpc-hc64.ini`. With your approval it appends the missing filter entry and verifies that the original contents are intact. It keeps the [1.8.7 CUDA fixes](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.7) and [experimental RTX 20 and 30 Series profiles](#experimental-rtx-20-and-30-series-profiles).
+- **Player 1.8.9** adds an optional [CUDA motion 2x](#experimental-cuda-motion-2x) path for live 8-bit SDR video on GeForce RTX 20 and 30 Series. The [Program Files repair](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8) remains available.
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
 - **Browser 1.6.21 for Chrome, Edge and Brave** finds video inside open web components, including nested and embedded players. Automatic shows when it is waiting for sound. The signed Firefox extension stays at 1.6.19.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
@@ -64,9 +64,17 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 - An NVIDIA RTX 20 series card or newer, with a current driver. Live NVIDIA Video Frame Generation in MPC-HC requires an RTX 40 or 50 series card.
 - MPC-HC 2.8 or newer. Setup downloads and installs MPC-HC and the Visual C++ runtime if they are missing.
 
+### Experimental CUDA motion 2x
+
+Select **2×** as the frame rate in Media Enhancement. Open **GPU**, check **CUDA motion 2x (experimental)** and click **Apply**. Reopen a video in MPC-HC and check the live status for **CUDA motion 2x**. A 24 fps clip can run at 48 fps if the display and GPU budget allow. The option starts off. Clear it to restore normal processing.
+
+The player estimates motion in both directions from the decoded video and synthesizes the midpoint on the GPU. It keeps source pixels where motion is unreliable and uses source frames across detected cuts. Fast hands, thin outlines and occlusions can still show artifacts. This mode is for **fixed 2× and 8-bit SDR only**. It also runs on RTX 40/50 for comparison. Other multipliers, Match Display and 10-bit video retain the standard behavior.
+
+This is an independent CUDA implementation. It does not unlock DLSS, Multi Frame Generation or [NVIDIA VFG](https://docs.nvidia.com/maxine/vfx/latest/Filters/VideoFrameGeneration.html). No proxy DLL or driver modification is required. **Physical RTX 20 and 30 Series testing is pending.** Playback testing used an RTX 5090.
+
 ### Experimental RTX 20 and 30 Series profiles
 
-Player 1.8.8 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
+Player 1.8.9 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
 - **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
 - **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
@@ -75,7 +83,7 @@ The player keeps any lower budget you set. It selects the profile locally using 
 
 These profiles do not enable live 2× to 10× frame generation on those cards. See [NVIDIA’s Video Effects SDK support table](https://docs.nvidia.com/maxine/vfx/latest/WindowsVFXSDK/PerformanceReference.html).
 
-Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.nvidia.com/opticalflow/download) is still in development for Guided conversion. We tested those exports on an RTX 5090. Converter 0.7.5 does not include this feature.
+Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.nvidia.com/opticalflow/download) is still in development for Guided conversion. I tested those exports on an RTX 5090. Converter 0.7.5 does not include this feature.
 
 ## Install and use
 
@@ -86,7 +94,7 @@ Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.n
 
 ### Upgrading from Player 1.8.2 and Converter 0.7.4
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -128,7 +136,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.8/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -167,7 +175,7 @@ Media Enhancement began in August 2026 when [FHD81](https://github.com/FHD81) st
 - [Claude](https://github.com/claude) contributed to earlier releases and helped publish the [first README and third-party notices](https://github.com/FHD81/media-enhancement/commit/aee00456b0e31db023f9747fd207efb8ef474692) on 9 November 2026.
 - [OpenAI Codex](https://github.com/codex) contributed the independent desktop update checks, installer verification and release testing for [Player 1.8.3 and Converter 0.7.5](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3).
 
-For our RTX 20 and 30 series compatibility research, we reviewed [RTX Encore](https://github.com/SilyNoMeta/rtx-encore) by [SilyNoMeta](https://github.com/SilyNoMeta) and [DLSSG for SM86](https://github.com/sdli1995/dlssg_for_sm86) by [sdli1995](https://github.com/sdli1995). Thanks to both project owners and their contributors for documenting their work on game frame generation. We used their documentation as a reference. Neither proxy library is bundled with Media Enhancement.
+Thanks to [SilyNoMeta](https://github.com/SilyNoMeta/rtx-encore), [sdli1995](https://github.com/sdli1995/dlssg_for_sm86), [Nukem9](https://github.com/Nukem9/dlssg-to-fsr3), the [OptiScaler contributors](https://github.com/optiscaler/OptiScaler), [dashdogy](https://github.com/dashdogy/MFG-Unlocker) and [o5-null](https://github.com/o5-null/vs-framegen) for documenting frame generation alternatives. I used these projects as design references. The player uses its existing DIS motion estimator, adapted from [OpenCV](https://github.com/opencv/opencv/blob/4.x/modules/video/src/dis_flow.cpp), with a new CUDA interpolation pass. No third-party unlocker code or binaries are included.
 
 ## Licence and credits
 
