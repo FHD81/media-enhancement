@@ -44,12 +44,19 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/SHA256SUMS.txt).
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/SHA256SUMS.txt).
 
-- [**Player 1.8.2 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Setup-1.8.2.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.4**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Converter-Setup-0.7.4.exe) (350 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.8 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.8, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.3 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Setup-1.8.3.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.19 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+
+## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3)
+
+- **Player 1.8.3** fixes skipped update checks on first use and in long-running sessions. Incomplete releases trigger a retry. Source-size 4× playback begins generating frames sooner.
+- **Converter 0.7.5** adds an independent updater. Users of 0.7.4 and earlier need to run the new standalone installer once. Converter can preserve HDR or convert PQ and HLG video to SDR.
+- **Browser 1.6.19** improves automatic activation and adjusts frame generation as playback conditions change. The Firefox XPI is signed by Mozilla.
+- Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
 
@@ -62,7 +69,7 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 1. Run the player installer from [GitHub Releases](../../releases/latest). Windows may warn because the installer is unsigned. Leave **Media Enhancement Converter** unchecked for a player-only installation. To install both, select it and Setup will fetch the matching converter from GitHub and verify its checksum. You can also choose **Get the converter** in the control center later.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
-4. **Updates:** from 1.7.2 the Media Enhancement app checks GitHub for a newer version, at most once a day, and the player shows a notice once for each new version. **Install** in the app downloads it, checks it against the release's checksums and starts Setup, which keeps your settings. The check only asks GitHub (api.github.com) for the latest release; to stop it, clear **Check for updates automatically** in the app.
+4. **Updates** are checked separately for the player and Converter. The installed apps check GitHub when opened, with 20 hours between successful automatic checks. You can also choose **Check for updates** or turn automatic checks off in either app. Choose **Install** to download and verify the installer, then follow Setup. Close MPC-HC before a player update. Finish conversion jobs and stop watching folders before updating Converter.
 
 ![The Media Enhancement control center](docs/images/control-center.png)
 
@@ -93,7 +100,7 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
-[What changed in Firefox 1.6.8](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) — Scrolling text and chat stay better aligned, fast 4K video uses less graphics memory at startup, and moving objects show fewer false outlines in 4K. Fine details can still soften in complex scenes. No new permissions are required.
+[What changed in Firefox 1.6.19](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · Auto mode rechecks videos as the page or player becomes ready. Frame generation adapts when the source size or frame rate changes. The popup explains why Auto is waiting. Permissions are unchanged.
 
 Upscaling, frame generation and picture controls for video in web pages. It runs on the graphics card through WebGPU, so it does not need an NVIDIA card.
 
@@ -102,7 +109,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.2/Media-Enhancement-Browser-1.6.8-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -135,6 +142,8 @@ The standalone converter applies enhancements to video files and can restore old
 - `MediaEnhancementConvert.exe` is the same engine for the command line. It includes FFmpeg 9.0 (LGPL 3).
 
 ## Licence and credits
+
+Media Enhancement is a project by FHD81. OpenAI Codex contributed the desktop updater fixes, verification and release preparation for this update.
 
 You may download and use Media Enhancement free of charge. All other rights are reserved. No licence is granted to copy, modify or redistribute the program, and its source code is not published. Third-party components keep their own licences, and the NVIDIA runtime libraries are included for use with Media Enhancement only; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
