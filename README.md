@@ -44,18 +44,18 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/SHA256SUMS.txt).
+Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/SHA256SUMS.txt).
 
-- [**Player 1.8.6 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Setup-1.8.6.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.20 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.20-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.7 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Setup-1.8.7.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Browser extension 1.6.21 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Browser-1.6.21-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
-## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.6)
+## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.7)
 
-- **Player 1.8.6** adds optional [experimental RTX 20 and 30 Series profiles](#experimental-rtx-20-and-30-series-profiles) for MPC-HC. The player still includes the [MPC-HC repair fix from 1.8.5](https://github.com/FHD81/media-enhancement/issues/6).
+- **Player 1.8.7** checks CUDA resource ownership when LAV Video and the player use different contexts. It logs the decoder setting and the first sample after a flush. It retains [experimental RTX 20 and 30 Series profiles](#experimental-rtx-20-and-30-series-profiles) and the [MPC-HC repair fix](https://github.com/FHD81/media-enhancement/issues/6).
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
-- **Browser 1.6.20 for Chrome, Edge and Brave** detects videos inside permitted embedded players. The signed Firefox extension stays at 1.6.19.
+- **Browser 1.6.21 for Chrome, Edge and Brave** finds video inside open web components, including nested and embedded players. Automatic shows when it is waiting for sound. The signed Firefox extension stays at 1.6.19.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
@@ -66,7 +66,7 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 
 ### Experimental RTX 20 and 30 Series profiles
 
-Player 1.8.6 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
+Player 1.8.7 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
 - **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
 - **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
@@ -86,7 +86,7 @@ Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.n
 
 ### Upgrading from Player 1.8.2 and Converter 0.7.4
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -128,7 +128,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.6/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.7/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -141,7 +141,7 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 
 **Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer, with WebGPU. Frame generation at 4K needs a fast graphics card; Learned motion needs up to 0.9 GB more graphics memory (for 1080p and 4K video).
 
-**Playback limits** include copy-protected video, players that block access to frames, local video files and HDR video. Chrome, Edge and Brave 1.6.20 can enhance eligible videos in embedded players. Firefox 1.6.19 still needs the video on the main page. Frame generation adds about one video frame of delay to the picture (42 ms at 24 fps), or two frames with Learned motion (83 ms). Audio timing is unchanged.
+**Playback limits** include copy-protected video, players that block access to frames, local video files and HDR video. Chrome, Edge and Brave 1.6.21 can enhance eligible videos in permitted frames and open shadow roots. Closed shadow roots remain inaccessible. Firefox 1.6.19 still needs the video on the main page. Frame generation adds about one video frame of delay to the picture (42 ms at 24 fps), or two frames with Learned motion (83 ms). Audio timing is unchanged.
 
 **Privacy:** the extension runs only on your computer and collects no data. The Chrome, Edge and Brave copy asks GitHub (api.github.com) for the latest release at most once a day and sends nothing else. Auto needs access to all sites to notice playing videos; you can take that back in the browser's extension settings.
 
