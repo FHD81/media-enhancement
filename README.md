@@ -71,6 +71,12 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 4. **Updates** are checked separately for the player and Converter. The installed apps check GitHub when opened, with 20 hours between successful automatic checks. You can also choose **Check for updates** or turn automatic checks off in either app. Choose **Install** to download and verify the installer, then follow Setup. Close MPC-HC before a player update. Finish conversion jobs and stop watching folders before updating Converter.
 
+### Upgrading from Player 1.8.2 and Converter 0.7.4
+
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.3/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+
+After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
+
 ![The Media Enhancement control center](docs/images/control-center.png)
 
 ## Features
@@ -141,9 +147,13 @@ The standalone converter applies enhancements to video files and can restore old
 - **Workflow:** a target file size, a watch folder, resume after a stop, a before-and-after video, and a preview you can pan and zoom, side by side or with a divider. Trim, and convert 10 seconds to estimate the size and time.
 - `MediaEnhancementConvert.exe` is the same engine for the command line. It includes FFmpeg 9.0 (LGPL 3).
 
-## Licence and credits
+## Contributors
 
-Media Enhancement is a project by FHD81. OpenAI Codex contributed the desktop updater fixes, verification and release preparation for this update.
+- [FHD81](https://github.com/FHD81) maintains Media Enhancement.
+- [OpenAI Codex](https://github.com/codex) contributed the independent desktop update checks, installer verification and release testing for [Player 1.8.3 and Converter 0.7.5](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3).
+- [Claude](https://github.com/claude) contributed to earlier releases.
+
+## Licence and credits
 
 You may download and use Media Enhancement free of charge. All other rights are reserved. No licence is granted to copy, modify or redistribute the program, and its source code is not published. Third-party components keep their own licences, and the NVIDIA runtime libraries are included for use with Media Enhancement only; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
