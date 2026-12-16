@@ -149,9 +149,10 @@ The standalone converter applies enhancements to video files and can restore old
 
 ## Contributors
 
-- [FHD81](https://github.com/FHD81) maintains Media Enhancement.
+Media Enhancement began in August 2026 when [FHD81](https://github.com/FHD81) started the **Video Enhancement** project in ChatGPT to improve playback in MPC-HC. FHD81 leads and maintains the project and credits **ChatGPT** as the primary author of the original code.
+
+- [Claude](https://github.com/claude) contributed to earlier releases and helped publish the [first README and third-party notices](https://github.com/FHD81/media-enhancement/commit/aee00456b0e31db023f9747fd207efb8ef474692) on 9 November 2026.
 - [OpenAI Codex](https://github.com/codex) contributed the independent desktop update checks, installer verification and release testing for [Player 1.8.3 and Converter 0.7.5](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3).
-- [Claude](https://github.com/claude) contributed to earlier releases.
 
 ## Licence and credits
 
