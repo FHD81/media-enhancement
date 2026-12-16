@@ -61,8 +61,14 @@ Choose the component you need from the [latest GitHub release](../../releases/la
 ## Requirements
 
 - Windows 10 or 11, 64-bit, and about 1 GB of disk space.
-- An NVIDIA RTX 20 series card or newer, with a current driver. Frame generation needs an RTX 40 or 50 series card.
+- An NVIDIA RTX 20 series card or newer, with a current driver. Live NVIDIA Video Frame Generation in MPC-HC requires an RTX 40 or 50 series card.
 - MPC-HC 2.8 or newer. Setup downloads and installs MPC-HC and the Visual C++ runtime if they are missing.
+
+### Next update preview for RTX 20 and 30 series
+
+We’ve implemented **experimental performance profiles** for RTX 20 and 30 series GPUs in the development build. The app uses the GPU model, free memory, load and temperature to adjust preview quality. In our simulations, it selected Performance for the RTX 2060 and 3050 Laptop and Balanced for the RTX 2080 Ti, 3060 and 3080. All 54 separate frame-timing checks passed. **Verification on physical RTX 20 and 30 series cards is still pending.**
+
+The development build also supports offline 2× and 4× interpolation in Guided conversion using the [NVIDIA Optical Flow SDK](https://developer.nvidia.com/opticalflow/download). We tested those exports on an RTX 5090.
 
 ## Install and use
 
@@ -153,6 +159,8 @@ Media Enhancement began in August 2026 when [FHD81](https://github.com/FHD81) st
 
 - [Claude](https://github.com/claude) contributed to earlier releases and helped publish the [first README and third-party notices](https://github.com/FHD81/media-enhancement/commit/aee00456b0e31db023f9747fd207efb8ef474692) on 9 November 2026.
 - [OpenAI Codex](https://github.com/codex) contributed the independent desktop update checks, installer verification and release testing for [Player 1.8.3 and Converter 0.7.5](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.3).
+
+For our RTX 20 and 30 series compatibility research, we reviewed [RTX Encore](https://github.com/SilyNoMeta/rtx-encore) by [SilyNoMeta](https://github.com/SilyNoMeta) and [DLSSG for SM86](https://github.com/sdli1995/dlssg_for_sm86) by [sdli1995](https://github.com/sdli1995). Thanks to both project owners and their contributors for documenting their work on game frame generation. We used their documentation as a reference. Neither proxy library is bundled with Media Enhancement.
 
 ## Licence and credits
 
