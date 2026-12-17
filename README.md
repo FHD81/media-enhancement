@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-[![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest)
+[![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest) [![Support Media Enhancement via PayPal](https://img.shields.io/badge/Support_via_PayPal-003087?style=for-the-badge)](https://paypal.me/MediaEnhancement)
 
 **Media Enhancement makes video smoother and sharper in MPC-HC** on Windows 10 and 11 with an NVIDIA RTX graphics card. It uses NVIDIA Video Frame Generation to bring 24 fps films up to 60, 120 or 240 fps. It can also reduce film grain, sharpen details and upscale video with NVIDIA Video Super Resolution. It works between LAV Video and your existing renderer.
 
