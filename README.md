@@ -44,18 +44,18 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-[Desktop installers and checksums](../../releases/tag/v1.8.9) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22)
+[Desktop installers and checksums](../../releases/tag/v1.8.9) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.23)
 
 - [**Player 1.8.9 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Setup-1.8.9.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
 - [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.22 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.22, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Browser extension 1.6.23 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.23/Media-Enhancement-Browser-1.6.23-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.23, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.23/Media-Enhancement-Browser-1.6.23-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
 ## What changed
 
 - **Player 1.8.9** adds an optional [CUDA motion 2x](#experimental-cuda-motion-2x) path for live 8-bit SDR video on GeForce RTX 20 and 30 Series. The [Program Files repair](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8) remains available.
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
-- [**Browser 1.6.22**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22) improves automatic startup on live streams and embedded players in Chrome, Edge, Brave and Firefox. Picture controls work independently of frame generation.
+- [**Browser 1.6.23**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.23) adds **Detect scene cuts** to Firefox, Chrome, Edge and Brave. You can now keep frame generation running through scene changes and fast motion.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
@@ -127,7 +127,7 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
-[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22)
+[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.23)
 
 WebGPU handles upscaling and frame generation on supported graphics cards. For brightness, contrast, saturation and gamma alone, select 1× and turn off sharpening and upscaling. **Picture controls only** uses browser filters and keeps the original video playing.
 
@@ -136,7 +136,7 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.23/Media-Enhancement-Browser-1.6.23-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -144,6 +144,7 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 - **Auto** starts when a visible video plays with sound. For a muted video, choose **On** in the popup or press Alt+Shift+E. After updating an unpacked extension, refresh any open video tabs.
 - **Frame rate:** Match display (on by default) chooses it for your display. Move the **Frame rate** slider to choose Off or 2× to 10× yourself; **Reset** goes back to Match display.
 - Its frame generation keeps the halo small around objects that move across the picture: what a moving object covers or uncovers is drawn from the frame that shows it.
+- **Detect scene cuts** is on by default. In **Frame generation**, turn it off to keep interpolating through scene cuts and fast motion. The extension saves your choice. Turn it back on if you see blending or ghosting.
 - **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a quarter of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 4 seconds after each start while it gets ready.
 - **Upscaling** to 1080p, 1440p or 4K, and **brightness, contrast, saturation, gamma and sharpness**.
 
