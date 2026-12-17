@@ -44,16 +44,16 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-[Desktop installers and checksums](../../releases/tag/v1.8.9) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.24)
+[Desktop installers and checksums](../../releases/tag/v1.8.10) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.24)
 
-- [**Player 1.8.9 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Setup-1.8.9.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
+- [**Player 1.8.10 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.10/Media-Enhancement-Setup-1.8.10.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
+- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.10/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
 - [**Browser extension 1.6.24 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.24/Media-Enhancement-Browser-1.6.24-Chrome-Edge-Brave.zip)
 - [**Firefox 1.6.24, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.24/Media-Enhancement-Browser-1.6.24-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
 ## What changed
 
-- **Player 1.8.9** adds an optional [CUDA motion 2x](#experimental-cuda-motion-2x) path for live 8-bit SDR video on GeForce RTX 20 and 30 Series. The [Program Files repair](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8) remains available.
+- **Player 1.8.10** fixes a case where the filter was enabled in MPC-HC but missing during playback. Setup and Repair now register both NV12 and P010 for compatible 10-bit video. The [Program Files repair](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8) remains available.
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
 - [**Browser 1.6.24**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.24) adds **Max FPS** to **Match display** in Firefox, Chrome, Edge and Brave. For example, limit video output to 120 FPS on a 240 Hz monitor without changing the refresh rate.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
@@ -74,7 +74,7 @@ This is an independent CUDA implementation. It does not unlock DLSS, Multi Frame
 
 ### Experimental RTX 20 and 30 Series profiles
 
-Player 1.8.9 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
+Player 1.8.10 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
 - **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
 - **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
@@ -94,7 +94,7 @@ Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.n
 
 ### Upgrading from Player 1.8.2 and Converter 0.7.4
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.10/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
