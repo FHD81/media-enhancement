@@ -44,18 +44,18 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-Choose the component you need from the [latest GitHub release](../../releases/latest). You can check each file against [SHA256SUMS.txt](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/SHA256SUMS.txt).
+[Desktop installers and checksums](../../releases/tag/v1.8.9) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22)
 
 - [**Player 1.8.9 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Setup-1.8.9.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
 - [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.21 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.21-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.19, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.19-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Browser extension 1.6.22 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.22, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
-## [What changed in this release](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.9)
+## What changed
 
 - **Player 1.8.9** adds an optional [CUDA motion 2x](#experimental-cuda-motion-2x) path for live 8-bit SDR video on GeForce RTX 20 and 30 Series. The [Program Files repair](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.8) remains available.
 - **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
-- **Browser 1.6.21 for Chrome, Edge and Brave** finds video inside open web components, including nested and embedded players. Automatic shows when it is waiting for sound. The signed Firefox extension stays at 1.6.19.
+- [**Browser 1.6.22**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22) improves automatic startup on live streams and embedded players in Chrome, Edge, Brave and Firefox. Picture controls work independently of frame generation.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
@@ -127,16 +127,16 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
-[What changed in Firefox 1.6.19](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · Auto mode rechecks videos as the page or player becomes ready. Frame generation adapts when the source size or frame rate changes. The popup explains why Auto is waiting. Permissions are unchanged.
+[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.22)
 
-Upscaling, frame generation and picture controls for video in web pages. It runs on the graphics card through WebGPU, so it does not need an NVIDIA card.
+WebGPU handles upscaling and frame generation on supported graphics cards. For brightness, contrast, saturation and gamma alone, select 1× and turn off sharpening and upscaling. **Picture controls only** uses browser filters and keeps the original video playing.
 
 ![The extension's popup over a video playing in Chrome](docs/images/extension.png)
 
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.8.9/Media-Enhancement-Browser-1.6.19-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.22/Media-Enhancement-Browser-1.6.22-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -147,9 +147,9 @@ Upscaling, frame generation and picture controls for video in web pages. It runs
 - **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a quarter of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 4 seconds after each start while it gets ready.
 - **Upscaling** to 1080p, 1440p or 4K, and **brightness, contrast, saturation, gamma and sharpness**.
 
-**Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer, with WebGPU. Frame generation at 4K needs a fast graphics card; Learned motion needs up to 0.9 GB more graphics memory (for 1080p and 4K video).
+**Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer. Upscaling, sharpening and frame generation require WebGPU. Frame generation at 4K needs a fast graphics card. Learned motion needs up to 0.9 GB more graphics memory (for 1080p and 4K video).
 
-**Playback limits** include copy-protected video, players that block access to frames, local video files and HDR video. Chrome, Edge and Brave 1.6.21 can enhance eligible videos in permitted frames and open shadow roots. Closed shadow roots remain inaccessible. Firefox 1.6.19 still needs the video on the main page. Frame generation adds about one video frame of delay to the picture (42 ms at 24 fps), or two frames with Learned motion (83 ms). Audio timing is unchanged.
+**Playback limits** include copy-protected video, players that block access to frames, local video files and HDR video. All four browsers can enhance eligible videos in permitted frames and open shadow roots. Closed shadow roots remain inaccessible. Frame generation adds about one video frame of delay to the picture (42 ms at 24 fps), or two frames with Learned motion (83 ms). Audio timing is unchanged.
 
 **Privacy:** the extension runs only on your computer and collects no data. The Chrome, Edge and Brave copy asks GitHub (api.github.com) for the latest release at most once a day and sends nothing else. Auto needs access to all sites to notice playing videos; you can take that back in the browser's extension settings.
 
