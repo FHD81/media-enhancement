@@ -18,6 +18,46 @@ The Media Enhancement installer contains or installs the software below, and the
 - **Source code:** <https://github.com/clsid2/mpc-hc>. This build is published in the release tagged 2.8.5: <https://github.com/clsid2/mpc-hc/releases/tag/2.8.5>.
 - **Relationship:** Media Enhancement contains no MPC-HC code. MPC-HC loads it as an external DirectShow filter.
 
+## Optional players
+
+**VLC.** Player Setup includes the Media Enhancement video filter plug-in. VLC itself is obtained separately from [VideoLAN](https://www.videolan.org/vlc/). The plug-in uses the [VLC 3 plug-in API](https://github.com/videolan/vlc/blob/3.0.x/include/vlc_plugin.h) under the [GNU LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). [VLC 3.0.24 source](https://download.videolan.org/pub/videolan/vlc/3.0.24/).
+
+**PotPlayer.** The profile tool configures a separate installation. [Kakao distributes PotPlayer](https://potplayer.tv/) under its [own terms](https://potplayer.tv/publicRelation). No PotPlayer binary is included.
+
+## Converter 0.7.6 and FFmpeg
+
+The converter uses dynamically linked FFmpeg 9.1 libraries from the Windows x64 LGPL shared build (`n9.1-36-g6a99270c64`). Copyright belongs to the FFmpeg developers and the respective contributors. The libraries are provided under the [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html), incorporating the [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html). You may replace these libraries with compatible modified versions and reverse engineer the combined work to debug those modifications. The licence on Media Enhancement does not restrict these rights.
+
+- [Corresponding FFmpeg source archive](https://github.com/FFmpeg/FFmpeg/archive/6a99270c64693cc15df80e2fc8ce6b1628a954b5.tar.gz) · [source tree](https://github.com/FFmpeg/FFmpeg/tree/6a99270c64693cc15df80e2fc8ce6b1628a954b5)
+- [Build scripts and dependency recipes](https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/0b392d468c422feddf541738819e53fcc5a857c4) · [upstream build](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-15-12-47)
+
+## NVIDIA Optical Flow API
+
+Converter stabilization uses the [NVIDIA Optical Flow API 2.0 header](https://github.com/NVIDIA/NVIDIAOpticalFlowSDK/blob/edb50da3cf849840d680249aa6dbef248ebce2ca/nvOpticalFlowCommon.h). The display driver supplies the implementation.
+
+```text
+Copyright(c) 2020, NVIDIA CORPORATION. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided
+that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the
+   following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+   the following disclaimer in the documentation and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or
+   promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+```
+
 ## Microsoft Visual C++ Redistributable (x64)
 
 - **What:** the unmodified Microsoft Visual C++ runtime installer, version 14.40 or newer. The NVIDIA runtime files need it. From version 1.5.0 Setup does not carry it: it downloads it from Microsoft, checks Microsoft's signature, and runs it only when the runtime is missing or older.
@@ -107,7 +147,9 @@ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## Browser extension: OpenCV DIS optical flow
+## OpenCV DIS optical flow
+
+The player and converter also use a CUDA adaptation of the extension’s motion estimator.
 
 - **What:** the extension's motion estimation follows the Dense Inverse Search optical flow method (T. Kroeger, R. Timofte, D. Dai and L. Van Gool, "Fast Optical Flow using Dense Inverse Search", ECCV 2016) as OpenCV implements it (`modules/video/src/dis_flow.cpp` and `modules/video/src/opencl/dis_flow.cl`). It was written anew in WGSL and differs from the original: both flow directions in one pass, no variational refinement, flow at half resolution.
 - **Copyright,** as listed in OpenCV's `COPYRIGHT` file (reproduced in `THIRD-PARTY-NOTICES.txt` inside each extension package): Intel Corporation (2000-2022); Willow Garage Inc. (2009-2011); NVIDIA Corporation (2009-2016); Advanced Micro Devices, Inc. (2010-2013); OpenCV Foundation (2015-2023); Itseez Inc. (2008-2016); Xperience AI (2019-2023); Shenzhen Institute of Artificial Intelligence and Robotics for Society (2019-2022); Southern University of Science And Technology (2022-2023); OpenCV AI (2023-2025); Bigvision LLC (2024). Third-party copyrights are property of their respective owners.

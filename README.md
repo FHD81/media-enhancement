@@ -7,9 +7,9 @@
 
 [![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest) [![Support Media Enhancement via PayPal](https://img.shields.io/badge/Support_via_PayPal-003087?style=for-the-badge)](https://paypal.me/MediaEnhancement)
 
-**Media Enhancement makes video smoother and sharper in MPC-HC** on Windows 10 and 11 with an NVIDIA RTX graphics card. It uses NVIDIA Video Frame Generation to bring 24 fps films up to 60, 120 or 240 fps. It can also reduce film grain, sharpen details and upscale video with NVIDIA Video Super Resolution. It works between LAV Video and your existing renderer.
+**Media Enhancement makes video smoother and sharper on Windows 10 and 11 with an NVIDIA RTX graphics card.** In MPC-HC it works between LAV Video and your renderer. On supported cards, NVIDIA Video Frame Generation can bring 24 fps films up to 60, 120 or 240 fps. It can also reduce film grain, sharpen details and upscale video with NVIDIA Video Super Resolution.
 
-[Player Setup](#download) and the [standalone converter](#converter) are separate downloads. Select **Media Enhancement Converter** during setup to download it from GitHub, or add it later from the control center. For video on the web, the [browser extension](#browser-extension) works in Chrome, Edge, Brave and Firefox on any graphics card with WebGPU support.
+[Player Setup](#download) includes optional [VLC and PotPlayer integrations](#vlc-and-potplayer). The [standalone converter](#converter) can run independently. For video on the web, the [browser extension](#browser-extension) uses WebGPU in Chrome, Edge, Brave and Firefox.
 
 https://github.com/user-attachments/assets/dbe06ab7-cee9-4ab2-b23c-7be3d4e8ba22
 
@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/6bc2cf64-2118-41d8-87b4-fc01a6df0cc5
 
 *Anime, under a minute, sound on: Sol Levante at its own 24 fps and then at 120 fps, slowed down side by side, and 720p anime enlarged to 4K. 120 fps here; [in 4K on YouTube](https://youtu.be/pabxVnIvfc8) at 60 fps.*
 
-## Your renderer stays
+## Your MPC-HC renderer stays
 
 - Media Enhancement sits between LAV Video and the renderer; the renderer still shows the picture, with its own settings, HDR handling and presentation. Tested with MPC Video Renderer and madVR (frames reach both on the GPU, without a copy) and with MPC-HC's EVR custom presenter.
 - **madVR:** if madVR is installed, Setup offers to make it MPC-HC's renderer, and puts MPC Video Renderer back if you untick it or uninstall. Setup never downloads or installs madVR.
@@ -44,25 +44,25 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-[Desktop installers and checksums](../../releases/tag/v1.8.12) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.25)
+[Desktop installers and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.13) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26)
 
-- [**Player 1.8.12 for MPC-HC**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.12/Media-Enhancement-Setup-1.8.12.exe) (276 MB) installs the player by default. Select **Media Enhancement Converter** to download the converter during setup.
-- [**Standalone Converter 0.7.5**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.12/Media-Enhancement-Converter-Setup-0.7.5.exe) (353 MB) has its own installer and works without the player.
-- [**Browser extension 1.6.25 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.25/Media-Enhancement-Browser-1.6.25-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.25, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.25/Media-Enhancement-Browser-1.6.25-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.13**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Setup-1.8.13.exe) (278 MB) includes the MPC-HC filter, the control center, the optional VLC plug-in and the experimental PotPlayer profile tool.
+- [**Standalone Converter 0.7.6**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Converter-Setup-0.7.6.exe) (353 MB) includes the desktop app, command-line engine, FFmpeg 9.1 libraries and a separate NVIDIA runtime. It works without the player.
+- [**Browser extension 1.6.26 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.26, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
 ## What changed
 
-- **Player 1.8.12** fixes a seek freeze with Direct GPU output ([#12](https://github.com/FHD81/media-enhancement/issues/12)) and repeated frames at Generation Medium and High on letterboxed films ([#16](https://github.com/FHD81/media-enhancement/issues/16)). **Hold fast motion** is now its own switch next to **Detect scene cuts** ([#14](https://github.com/FHD81/media-enhancement/issues/14)), and Dolby Vision Profile 5 that the decoder reconstructs to HDR10 is processed ([#17](https://github.com/FHD81/media-enhancement/issues/17)).
-- **Converter 0.7.5** is unchanged. If you have 0.7.4 or earlier, run the standalone installer once to get automatic update checks.
-- [**Browser 1.6.25**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.25) cross-fades colour changes, flashes and fades instead of holding them and then jumping. Real scene cuts are still held.
+- **Player 1.8.13** groups the player options in Setup and improves interpolation through fades to black. Select **Add VLC** or **Add PotPlayer** to enable the integrations you want.
+- **Converter 0.7.6** adds 2× through 10× export rates, a Low setting and a separate **Hold fast motion** switch. It shares the player’s fade handling and checks HDR10 metadata for conflicts.
+- [**Browser 1.6.26**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26) lets Firefox restore learned motion at a stable 2× before retrying a higher rate. On high-refresh displays, 24 fps films can reach the final multiplier sooner once 8× is stable.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
 
 - Windows 10 or 11, 64-bit, and about 1 GB of disk space.
 - An NVIDIA RTX 20 series card or newer, with a current driver. Live NVIDIA Video Frame Generation in MPC-HC requires an RTX 40 or 50 series card.
-- MPC-HC 2.8 or newer. Setup downloads and installs MPC-HC and the Visual C++ runtime if they are missing.
+- For MPC-HC, use version 2.8 or newer. Setup can download MPC-HC and the Visual C++ runtime if needed. See [VLC and PotPlayer](#vlc-and-potplayer) for the other player requirements.
 
 ### Experimental CUDA motion 2x
 
@@ -74,7 +74,7 @@ This is an independent CUDA implementation. It does not unlock DLSS, Multi Frame
 
 ### Experimental RTX 20 and 30 Series profiles
 
-Player 1.8.12 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
+Player 1.8.13 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
 - **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
 - **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
@@ -83,18 +83,30 @@ The player keeps any lower budget you set. It selects the profile locally using 
 
 These profiles do not enable live 2× to 10× frame generation on those cards. See [NVIDIA’s Video Effects SDK support table](https://docs.nvidia.com/maxine/vfx/latest/WindowsVFXSDK/PerformanceReference.html).
 
-Offline 2× and 4× interpolation with [NVIDIA Optical Flow](https://developer.nvidia.com/opticalflow/download) is still in development for Guided conversion. I tested those exports on an RTX 5090. Converter 0.7.5 does not include this feature.
+Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development. Converter 0.7.6 uses NVIDIA Optical Flow for stabilization. Its experimental CUDA 2× interpolation is a separate feature.
 
 ## Install and use
 
-1. Run the player installer from [GitHub Releases](../../releases/latest). Windows may warn because the installer is unsigned. Leave **Media Enhancement Converter** unchecked for a player-only installation. To install both, select it and Setup will fetch the matching converter from GitHub and verify its checksum. You can also choose **Get the converter** in the control center later.
+1. Close your video players and run [Player Setup](#download). Windows may warn because the installers are unsigned. To add the converter, select **Media Enhancement Converter**. Setup checks for the matching installer beside it before downloading from GitHub and verifies its checksum. You can also choose **Get the converter** later in the control center.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video. If Media Enhancement is missing from **Play › Filters**, close MPC-HC and open the Media Enhancement app. Choose **Repair MPC-HC** if shown. If `mpc-hc64.ini` is in Program Files, approve the Windows prompt with the same account if asked. Check the path and choose **Yes** only for your original installation. The change applies to everyone using that profile. Then reopen MPC-HC and play the video again. If repair stops, check for a locked, read-only or conflicting profile. You can leave the original file and its permissions in place.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
 4. **Updates** are checked separately for the player and Converter. The installed apps check GitHub when opened, with 20 hours between successful automatic checks. You can also choose **Check for updates** or turn automatic checks off in either app. Choose **Install** to download and verify the installer, then follow Setup. Close MPC-HC before a player update. Finish conversion jobs and stop watching folders before updating Converter.
 
-### Upgrading from Player 1.8.2 and Converter 0.7.4
+### VLC and PotPlayer
 
-Close MPC-HC and let any conversions finish. If you use both apps, run [Converter 0.7.5 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.12/Media-Enhancement-Converter-Setup-0.7.5.exe) first, then update the player from its control center. Keep the desktop shortcut selected in each installer if you already use it. Converter 0.7.5 can check for future updates on its own.
+**VLC** — Select **Add VLC** for 64-bit VLC 3.x, version 3.0.22 or later. If VLC is missing or older, Setup asks before installing or updating to 3.0.24. Removing the plug-in leaves VLC installed. Early frame drops are still possible when 4K60 playback starts.
+
+**PotPlayer (experimental)**
+
+1. Install the [64-bit player from Kakao](https://potplayer.tv/) in a separate folder you can write to. The profile requires LAV Video x64, which can come from MPC-HC.
+2. Close PotPlayer. Select **Add PotPlayer** in Setup or **PotPlayer profile** in the control center. Confirm the paths and choose **Create profile**.
+3. The tool creates `PotPlayerMini64.ini` beside the player. It refuses to overwrite an existing INI. PotPlayer uses this file in preference to registry settings. To undo the change, close PotPlayer and rename the generated file before uninstalling Media Enhancement.
+
+Testing covered progressive H.264 SDR at 2× with LAV Video and NV12. Other formats, HDR and streaming in PotPlayer remain unverified.
+
+### Upgrading
+
+Close the players and let conversions finish. If you already have both installers, keep them together. Users on Converter 0.7.4 or earlier can run [Converter 0.7.6 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Converter-Setup-0.7.6.exe) to enable independent update checks.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -127,7 +139,7 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
-[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.25)
+[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26)
 
 WebGPU handles upscaling and frame generation on supported graphics cards. For brightness, contrast, saturation and gamma alone, select 1× and turn off sharpening and upscaling. **Picture controls only** uses browser filters and keeps the original video playing.
 
@@ -136,7 +148,7 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.25/Media-Enhancement-Browser-1.6.25-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
@@ -146,7 +158,7 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 - Its frame generation keeps the halo small around objects that move across the picture: what a moving object covers or uncovers is drawn from the frame that shows it.
 - **Max FPS** works with **Match display**. Choose 60, 90, 120, 144 or 165 under **Frame generation**. **No limit** is the default. The extension saves the setting locally. Selecting a fixed multiplier ignores the limit. Actual output can be lower depending on the video, display and GPU.
 - **Detect scene cuts** is on by default. In **Frame generation**, turn it off to keep interpolating through scene cuts and fast motion. The extension saves your choice. Turn it back on if you see blending or ghosting.
-- **Learned motion** (on by default): hands, fingers and other small things that move fast keep their shape in the created frames. Where the extension's own motion estimate breaks apart, those frames take their motion from a learned network (RIFE 4.25). It needs more of the graphics card (about a quarter of an RTX 5060 for 720p video at 24 fps) and switches itself off when the card cannot keep up. In Firefox the video is shown as it is for about 4 seconds after each start while it gets ready.
+- **Learned motion** uses RIFE 4.25 to help with fast hands, thin outlines and other difficult movement. It is on by default and can pause if the GPU falls behind. Firefox can restore it at a stable lower rate. Sustained 4× playback still depends on the video, GPU and display.
 - **Upscaling** to 1080p, 1440p or 4K, and **brightness, contrast, saturation, gamma and sharpness**.
 
 **Needs** Chrome or Edge 121, Brave on Chromium 121, or Firefox 144 or newer. Upscaling, sharpening and frame generation require WebGPU. Frame generation at 4K needs a fast graphics card. Learned motion needs up to 0.9 GB more graphics memory (for 1080p and 4K video).
@@ -163,12 +175,14 @@ The standalone converter applies enhancements to video files and can restore old
 
 *Shown: version 0.7.2 with the 60 fps preset.*
 
-- **Presets:** 60, 120 and 240 fps, Anime 60, 120 and 240, Clean grain, Recover (compressed web copies) and VHS, each at the video's own size, 1080p, 1440p or 4K; or choose the size, upscaling, grain removal, sharpening, frame rate (Keep, 48 to 240 fps, or Double), codec and quality yourself.
+- **Presets** include 60, 120 and 240 fps, Anime, Clean grain, Recover and VHS. Keep the source size or choose 1080p, 1440p or 4K. For frame rate, keep the original, select a fixed rate or choose Double through 10×.
+- **Motion** defaults to High. Low reduces the GPU workload. Turn off **Hold fast motion** to keep generating frames during fast movement while retaining scene-cut protection.
+- **Experimental CUDA 2×** requires 8-bit SDR with scene detection on and temporal grain removal off. Use standard processing for HDR and 10-bit video. Physical RTX 20 and 30 Series verification is pending.
 - **Restoration:** compression cleanup, cropping of black bars and a tape's noisy edges, a colour and level fix for faded blacks and colour casts, and stabilizing on NVIDIA's optical flow. Interlaced video is deinterlaced (automatically, or by the field order you choose), and 4:3 video is kept, put in a 16:9 frame or cropped.
-- **HDR:** kept as it is, SDR made HDR10 with NVIDIA TrueHDR, or HDR made SDR.
+- **HDR** is preserved by default. Converter warns if decoded HDR10 mastering data conflicts with the container and uses the decoded values. You can also convert HDR to BT.709 SDR or SDR to HDR10 with NVIDIA TrueHDR.
 - **Formats:** MKV, MP4, MOV and WebM; HEVC, AV1, H.264, ProRes and FFV1; sound kept or as AAC, Opus or FLAC, with noise cleanup, clearer voices and even loudness if you like.
 - **Workflow:** a target file size, a watch folder, resume after a stop, a before-and-after video, and a preview you can pan and zoom, side by side or with a divider. Trim, and convert 10 seconds to estimate the size and time.
-- `MediaEnhancementConvert.exe` is the same engine for the command line. It includes FFmpeg 9.0 (LGPL 3).
+- `MediaEnhancementConvert.exe` runs the same engine from the command line. Converter uses [FFmpeg 9.1 shared libraries under LGPL v3](THIRD-PARTY-NOTICES.md#converter-076-and-ffmpeg).
 
 ## Contributors
 
