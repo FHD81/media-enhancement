@@ -44,18 +44,18 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 ## Download
 
-[Desktop installers and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.13) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26)
+[Desktop installers and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.14) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.27)
 
-- [**Player 1.8.13**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Setup-1.8.13.exe) (278 MB) includes the MPC-HC filter, the control center, the optional VLC plug-in and the experimental PotPlayer profile tool.
-- [**Standalone Converter 0.7.6**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Converter-Setup-0.7.6.exe) (353 MB) includes the desktop app, command-line engine, FFmpeg 9.1 libraries and a separate NVIDIA runtime. It works without the player.
-- [**Browser extension 1.6.26 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Chrome-Edge-Brave.zip)
-- [**Firefox 1.6.26, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
+- [**Player 1.8.14**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Setup-1.8.14.exe) (278 MB) includes the MPC-HC filter, the control center, the optional VLC plug-in and the experimental PotPlayer profile tool.
+- [**Standalone Converter 0.7.7**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Converter-Setup-0.7.7.exe) (353 MB) includes the desktop app, command-line engine, FFmpeg 9.1 libraries and a separate NVIDIA runtime. It works without the player.
+- [**Browser extension 1.6.27 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.27/Media-Enhancement-Browser-1.6.27-Chrome-Edge-Brave.zip)
+- [**Firefox 1.6.27, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.27/Media-Enhancement-Browser-1.6.27-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
 
 ## What changed
 
-- **Player 1.8.13** groups the player options in Setup and improves interpolation through fades to black. Select **Add VLC** or **Add PotPlayer** to enable the integrations you want.
-- **Converter 0.7.6** adds 2× through 10× export rates, a Low setting and a separate **Hold fast motion** switch. It shares the player’s fade handling and checks HDR10 metadata for conflicts.
-- [**Browser 1.6.26**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26) lets Firefox restore learned motion at a stable 2× before retrying a higher rate. On high-refresh displays, 24 fps films can reach the final multiplier sooner once 8× is stable.
+- **Player 1.8.14** can play 60 fps video at a smooth 240 fps in MPC-HC, VLC and PotPlayer on a fast PC with a 240 Hz screen (tested on an RTX 5090). PotPlayer now works with more videos, including HEVC and HDR. The app has the right size on every screen, and you can resize it with **Ctrl** and **+** or **-**.
+- **Converter 0.7.7** has the right size on every screen too, and resizes the same way.
+- [**Browser 1.6.27**](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.27) shows fast arms and hands more cleanly, starts more reliably and tells you why if your browser can't run it.
 - Press **Ctrl+Shift+S** for statistics in Converter or in the focused MPC-HC window with the control center open.
 
 ## Requirements
@@ -74,7 +74,7 @@ This is an independent CUDA implementation. It does not unlock DLSS, Multi Frame
 
 ### Experimental RTX 20 and 30 Series profiles
 
-Player 1.8.13 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
+Player 1.8.14 includes two optional profiles for GeForce RTX 20 and 30 Series cards. They are **off by default**. In Media Enhancement, open **GPU**, enable **Adjust to the GPU automatically**, check **RTX 20/30 profiles (experimental)** and click **Apply**. Start playback in MPC-HC and look for the profile name in the live status. To opt out, clear the checkbox and click **Apply**.
 
 - **RTX Balanced** caps the GPU processing budget at 55% of the time between source frames.
 - **RTX Performance** lowers that cap to 45% and can reduce optional picture effects on smaller cards or under load.
@@ -83,7 +83,7 @@ The player keeps any lower budget you set. It selects the profile locally using 
 
 These profiles do not enable live 2× to 10× frame generation on those cards. See [NVIDIA’s Video Effects SDK support table](https://docs.nvidia.com/maxine/vfx/latest/WindowsVFXSDK/PerformanceReference.html).
 
-Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development. Converter 0.7.6 uses NVIDIA Optical Flow for stabilization. Its experimental CUDA 2× interpolation is a separate feature.
+Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development. Converter 0.7.7 uses NVIDIA Optical Flow for stabilization. Its experimental CUDA 2× interpolation is a separate feature.
 
 ## Install and use
 
@@ -94,7 +94,7 @@ Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development
 
 ### VLC and PotPlayer
 
-**VLC** — Select **Add VLC** for 64-bit VLC 3.x, version 3.0.22 or later. If VLC is missing or older, Setup asks before installing or updating to 3.0.24. Removing the plug-in leaves VLC installed. Early frame drops are still possible when 4K60 playback starts.
+**VLC** — Select **Add VLC** for 64-bit VLC 3.x, version 3.0.22 or later. If VLC is missing or older, Setup asks before installing or updating to 3.0.24. Removing the plug-in leaves VLC installed. Upscaling is left to VLC. Early frame drops are still possible when 4K60 playback starts.
 
 **PotPlayer (experimental)**
 
@@ -102,11 +102,11 @@ Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development
 2. Close PotPlayer. Select **Add PotPlayer** in Setup or **PotPlayer profile** in the control center. Confirm the paths and choose **Create profile**.
 3. The tool creates `PotPlayerMini64.ini` beside the player. It refuses to overwrite an existing INI. PotPlayer uses this file in preference to registry settings. To undo the change, close PotPlayer and rename the generated file before uninstalling Media Enhancement.
 
-Testing covered progressive H.264 SDR at 2× with LAV Video and NV12. Other formats, HDR and streaming in PotPlayer remain unverified.
+It works with H.264, HEVC, VP9, DivX and XviD videos, including HDR10. I haven't tested streaming. If you made a profile before 1.8.14, rename the old INI file and create a new one.
 
 ### Upgrading
 
-Close the players and let conversions finish. If you already have both installers, keep them together. Users on Converter 0.7.4 or earlier can run [Converter 0.7.6 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.13/Media-Enhancement-Converter-Setup-0.7.6.exe) to enable independent update checks.
+Close the players and let conversions finish. If you already have both installers, keep them together. Users on Converter 0.7.4 or earlier can run [Converter 0.7.7 Setup](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Converter-Setup-0.7.7.exe) to enable independent update checks.
 
 After upgrading, press **Ctrl+Shift+S** to show or hide statistics in Converter. To use the shortcut during playback, keep the Media Enhancement control center open and give MPC-HC focus.
 
@@ -139,7 +139,7 @@ https://github.com/user-attachments/assets/3fd3199e-ceec-4056-8556-0a1c6fc48b23
 
 ## Browser extension
 
-[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.26)
+[Firefox release notes](https://addons.mozilla.org/firefox/addon/media-enhancement/versions/) · [GitHub release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.27)
 
 WebGPU handles upscaling and frame generation on supported graphics cards. For brightness, contrast, saturation and gamma alone, select 1× and turn off sharpening and upscaling. **Picture controls only** uses browser filters and keeps the original video playing.
 
@@ -148,7 +148,7 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 **Install**
 
 - **Chrome, Edge or Brave:** unzip the file to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on Developer mode, choose **Load unpacked** and select the folder.
-- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.26/Media-Enhancement-Browser-1.6.26-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
+- **Firefox** — [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/) or [download the signed XPI from GitHub](https://github.com/FHD81/media-enhancement/releases/download/v1.6.27/Media-Enhancement-Browser-1.6.27-Firefox.xpi) and open it in Firefox. On Windows, restart Firefox once.
 - **Updates:** Firefox updates it from Firefox Add-ons. From 1.6.2 the Chrome, Edge and Brave copy checks GitHub at most once a day; when a newer version is out, its icon shows a green dot and the popup offers **Download**. Unzip the download over the same folder, then press **Reload** in the popup.
 
 **Use**
