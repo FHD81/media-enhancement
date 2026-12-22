@@ -18,13 +18,22 @@ The Media Enhancement installer contains or installs the software below, and the
 - **Source code:** <https://github.com/clsid2/mpc-hc>. This build is published in the release tagged 2.8.5: <https://github.com/clsid2/mpc-hc/releases/tag/2.8.5>.
 - **Relationship:** Media Enhancement contains no MPC-HC code. MPC-HC loads it as an external DirectShow filter.
 
+## MPC Video Renderer 0.11.2 (modified)
+
+- **What:** a modified copy of MPC Video Renderer, revision 2638 (commit `ca9ca65`), from version 1.8.14. On PCs with a display of 200 Hz or more, Setup puts it in the `MPCVR` folder of MPC-HC and keeps the original beside it as `MpcVideoRenderer64.original.ax`.
+- **Changes (22 December 2026):** for SDR video of about 240 pictures a second on a display of at least that rate, a longer frame queue and two faster drawing steps. The list of changed files is at the top of `history.txt` in the source.
+- **Licence:** GNU General Public License, version 3. Setup installs the text beside the renderer. The Adaptive sharpen shader inside keeps its own licence (Copyright (c) 2015, bacondither), which is in `Source/HighRefreshShaders.h`.
+- **Source code:** attached to each release that contains it, as *MPC Video Renderer modified source*.
+- **Original:** <https://github.com/Aleksoid1978/VideoRenderer> by Aleksoid1978 and v0lt. It includes [MinHook](https://github.com/TsudaKageyu/minhook) (BSD 2-Clause).
+- **Relationship:** a separate program file that MPC-HC and, with the profile, PotPlayer load. Media Enhancement contains none of its code.
+
 ## Optional players
 
 **VLC.** Player Setup includes the Media Enhancement video filter plug-in. VLC itself is obtained separately from [VideoLAN](https://www.videolan.org/vlc/). The plug-in uses the [VLC 3 plug-in API](https://github.com/videolan/vlc/blob/3.0.x/include/vlc_plugin.h) under the [GNU LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). [VLC 3.0.24 source](https://download.videolan.org/pub/videolan/vlc/3.0.24/).
 
 **PotPlayer.** The profile tool configures a separate installation. [Kakao distributes PotPlayer](https://potplayer.tv/) under its [own terms](https://potplayer.tv/publicRelation). No PotPlayer binary is included.
 
-## Converter 0.7.6 and FFmpeg
+## Converter 0.7.7 and FFmpeg
 
 The converter uses dynamically linked FFmpeg 9.1 libraries from the Windows x64 LGPL shared build (`n9.1-36-g6a99270c64`). Copyright belongs to the FFmpeg developers and the respective contributors. The libraries are provided under the [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html), incorporating the [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html). You may replace these libraries with compatible modified versions and reverse engineer the combined work to debug those modifications. The licence on Media Enhancement does not restrict these rights.
 
