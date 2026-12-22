@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/6df092f5-0464-4eb7-8e3f-647a200d99b1
 
 [Desktop installers and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.8.14) · [Browser downloads and checksums](https://github.com/FHD81/media-enhancement/releases/tag/v1.6.27)
 
-- [**Player 1.8.14**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Setup-1.8.14.exe) (278 MB) includes the MPC-HC filter, the control center, the optional VLC plug-in and the experimental PotPlayer profile tool.
+- [**Player 1.8.14**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Setup-1.8.14.exe) (278 MB) includes the MPC-HC filter, the control center, the optional VLC plug-in and the PotPlayer profile.
 - [**Standalone Converter 0.7.7**](https://github.com/FHD81/media-enhancement/releases/download/v1.8.14/Media-Enhancement-Converter-Setup-0.7.7.exe) (353 MB) includes the desktop app, command-line engine, FFmpeg 9.1 libraries and a separate NVIDIA runtime. It works without the player.
 - [**Browser extension 1.6.27 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.27/Media-Enhancement-Browser-1.6.27-Chrome-Edge-Brave.zip)
 - [**Firefox 1.6.27, signed by Mozilla**](https://github.com/FHD81/media-enhancement/releases/download/v1.6.27/Media-Enhancement-Browser-1.6.27-Firefox.xpi) (11.5 MB) is also available from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). Both downloads contain the same signed extension.
@@ -90,19 +90,30 @@ Guided conversion with NVIDIA Optical Flow at 2× and 4× remains in development
 1. Close your video players and run [Player Setup](#download). Windows may warn because the installers are unsigned. To add the converter, select **Media Enhancement Converter**. Setup checks for the matching installer beside it before downloading from GitHub and verifies its checksum. You can also choose **Get the converter** later in the control center.
 2. Open a video in MPC-HC. Media Enhancement starts by itself and chooses the settings for each video. If Media Enhancement is missing from **Play › Filters**, close MPC-HC and open the Media Enhancement app. Choose **Repair MPC-HC** if shown. If `mpc-hc64.ini` is in Program Files, approve the Windows prompt with the same account if asked. Check the path and choose **Yes** only for your original installation. The change applies to everyone using that profile. Then reopen MPC-HC and play the video again. If repair stops, check for a locked, read-only or conflicting profile. You can leave the original file and its permissions in place.
 3. To change settings, use **Play › Filters › Media Enhancement** in MPC-HC, or the **Media Enhancement** app in the Start menu.
+
+   ![The Media Enhancement menu open in MPC-HC while a film plays](docs/images/mpc-hc-menu.jpg)
+
+   *MPC-HC: **Play > Filters > Media Enhancement**.*
+
 4. **Updates** are checked separately for the player and Converter. The installed apps check GitHub when opened, with 20 hours between successful automatic checks. You can also choose **Check for updates** or turn automatic checks off in either app. Choose **Install** to download and verify the installer, then follow Setup. Close MPC-HC before a player update. Finish conversion jobs and stop watching folders before updating Converter.
 
 ### VLC and PotPlayer
 
 **VLC** — Select **Add VLC** for 64-bit VLC 3.x, version 3.0.22 or later. If VLC is missing or older, Setup asks before installing or updating to 3.0.24. Removing the plug-in leaves VLC installed. Upscaling is left to VLC. Early frame drops are still possible when 4K60 playback starts.
 
-**PotPlayer (experimental)**
+**PotPlayer**
 
 1. Install the [64-bit player from Kakao](https://potplayer.tv/) in a separate folder you can write to. The profile requires LAV Video x64, which can come from MPC-HC.
 2. Close PotPlayer. Select **Add PotPlayer** in Setup or **PotPlayer profile** in the control center. Confirm the paths and choose **Create profile**.
 3. The tool creates `PotPlayerMini64.ini` beside the player. It refuses to overwrite an existing INI. PotPlayer uses this file in preference to registry settings. To undo the change, close PotPlayer and rename the generated file before uninstalling Media Enhancement.
 
 It works with H.264, HEVC, VP9, DivX and XviD videos, including HDR10. I haven't tested streaming. If you made a profile before 1.8.14, rename the old INI file and create a new one.
+
+To change settings while a video plays, right-click the picture and choose **Filters > Media Enhancement**.
+
+![The Media Enhancement menu open in PotPlayer while a film plays](docs/images/potplayer-menu.jpg)
+
+*PotPlayer: right-click, then **Filters > Media Enhancement**.*
 
 ### Upgrading
 
@@ -171,9 +182,9 @@ WebGPU handles upscaling and frame generation on supported graphics cards. For b
 
 The standalone converter applies enhancements to video files and can restore old or damaged footage. It has its own installer, Start menu entry and Windows uninstall option. If you already downloaded both installers, keep them together in the same folder. Player Setup can use the matching local converter installer after verifying its checksum.
 
-![The converter's window: the original and the enhanced frame with a divider, a seek bar and the list of videos](docs/images/converter.png)
+![The converter's window: the original and the enhanced frame side by side, a seek bar and the list of videos](docs/images/converter.png)
 
-*Shown: version 0.7.2 with the 60 fps preset.*
+*Shown: version 0.7.7 with the 60 fps preset.*
 
 - **Presets** include 60, 120 and 240 fps, Anime, Clean grain, Recover and VHS. Keep the source size or choose 1080p, 1440p or 4K. For frame rate, keep the original, select a fixed rate or choose Double through 10×.
 - **Motion** defaults to High. Low reduces the GPU workload. Turn off **Hold fast motion** to keep generating frames during fast movement while retaining scene-cut protection.
@@ -197,6 +208,6 @@ Thanks to [SilyNoMeta](https://github.com/SilyNoMeta/rtx-encore), [sdli1995](htt
 
 You may download and use Media Enhancement free of charge. All other rights are reserved. No licence is granted to copy, modify or redistribute the program, and its source code is not published. Third-party components keep their own licences, and the NVIDIA runtime libraries are included for use with Media Enhancement only; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Sample video: *Tears of Steel*, (CC) Blender Foundation | mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); *A Trip Down Market Street* (1906), public domain; *Sol Levante*, Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Sample video: *Tears of Steel*, (CC) Blender Foundation | mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); *Sintel*, (CC) Blender Foundation | durian.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); *A Trip Down Market Street* (1906), public domain; *Sol Levante*, Netflix, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Media Enhancement is an independent project, not affiliated with, sponsored or endorsed by NVIDIA Corporation or the MPC-HC project. NVIDIA, GeForce and RTX are trademarks or registered trademarks of NVIDIA Corporation in the United States and other countries.
+Media Enhancement is an independent project, not affiliated with, sponsored or endorsed by NVIDIA Corporation or the makers of MPC-HC, VLC or PotPlayer. NVIDIA, GeForce and RTX are trademarks or registered trademarks of NVIDIA Corporation in the United States and other countries.
