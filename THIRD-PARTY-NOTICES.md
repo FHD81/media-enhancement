@@ -2,20 +2,20 @@
 
 The Media Enhancement installer contains or installs the software below, and the browser extension contains the code listed at the end. Each component keeps its own licence.
 
-## NVIDIA Video Effects SDK runtime 1.3
+## NVIDIA Video Effects SDK runtime 1.3.1
 
-- **What:** runtime libraries and models of the NVIDIA Video Effects SDK 1.3.0, used for Video Super Resolution and Video Frame Generation.
+- **What:** runtime libraries and models of the NVIDIA Video Effects SDK 1.3.1, used for Video Super Resolution and Video Frame Generation in the player and the converter.
 - **Licence:** the NVIDIA Software License Agreement, the Product-Specific Terms for NVIDIA AI Products and the NVIDIA Open Model License Agreement. Setup installs these documents with the runtime, in the `VideoFX\license` folder of the installation.
 - **Models:** Licensed by NVIDIA Corporation under the NVIDIA Open Model License.
 - **The runtime's own third-party licences:** in `VideoFX\bin\ThirdPartyLicenses.txt`, which Setup installs with the runtime.
 - The runtime libraries are distributed as part of Media Enhancement, for use with it only.
 - Copyright © NVIDIA Corporation. All rights reserved.
 
-## MPC-HC 2.8.5
+## MPC-HC 2.8.7
 
-- **What:** the unmodified MPC-HC installer. From version 1.5.0 Setup does not carry it: it downloads it from the MPC-HC project's 2.8.5 release, checks its SHA-256, and runs it only when MPC-HC is missing, or when you choose to update it.
+- **What:** the unmodified MPC-HC installer. From version 1.5.0 Setup does not carry it: it downloads it from the MPC-HC project's 2.8.7 release, checks its SHA-256, and runs it only when MPC-HC is missing, or when you choose to update it.
 - **Licence:** GNU General Public License, version 3. The licence text is installed with MPC-HC.
-- **Source code:** <https://github.com/clsid2/mpc-hc>. This build is published in the release tagged 2.8.5: <https://github.com/clsid2/mpc-hc/releases/tag/2.8.5>.
+- **Source code:** <https://github.com/clsid2/mpc-hc>. This build is published in the release tagged 2.8.7: <https://github.com/clsid2/mpc-hc/releases/tag/2.8.7>.
 - **Relationship:** Media Enhancement contains no MPC-HC code. MPC-HC loads it as an external DirectShow filter.
 
 ## MPC Video Renderer 0.11.2 (modified)
@@ -33,7 +33,7 @@ The Media Enhancement installer contains or installs the software below, and the
 
 **PotPlayer.** The profile tool configures a separate installation. [Kakao distributes PotPlayer](https://potplayer.tv/) under its [own terms](https://potplayer.tv/publicRelation). No PotPlayer binary is included.
 
-## Converter 0.7.7 and FFmpeg
+## Converter and FFmpeg
 
 The converter uses dynamically linked FFmpeg 9.1 libraries from the Windows x64 LGPL shared build (`n9.1-36-g6a99270c64`). Copyright belongs to the FFmpeg developers and the respective contributors. The libraries are provided under the [GNU LGPL v3](https://www.gnu.org/licenses/lgpl-3.0.html), incorporating the [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html). You may replace these libraries with compatible modified versions and reverse engineer the combined work to debug those modifications. The licence on Media Enhancement does not restrict these rights.
 
@@ -166,10 +166,11 @@ The player and converter also use a CUDA adaptation of the extension’s motion 
 - **`dis_flow.cpp` licence header:** that file carries OpenCV's earlier 3-clause BSD licence header (Copyright (C) 2000-2008, Intel Corporation; Copyright (C) 2009, Willow Garage Inc.; third-party copyrights are property of their respective owners). The header is reproduced in full in `THIRD-PARTY-NOTICES.txt` inside each extension package.
 - **Source code:** <https://github.com/opencv/opencv>.
 
-## Browser extension: RIFE 4.25 (Practical-RIFE)
+## Ultra motion: RIFE 4.26 and 4.25 (Practical-RIFE)
 
-- **What:** from 1.5.5 the extension's learned motion runs the network of RIFE 4.25 from Practical-RIFE (after Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi and Shuchang Zhou, "Real-Time Intermediate Flow Estimation for Video Frame Interpolation", ECCV 2022), written anew in WGSL (`engine/learned.js`); `engine/rife425.bin` holds its trained weights, rounded to half precision.
-- **Licence:** MIT, reproduced here and in `THIRD-PARTY-NOTICES.txt` inside each extension package:
+- **Player and converter:** from Media Enhancement 1.9 and Converter 0.8.0, Ultra motion runs the network of RIFE 4.26 from Practical-RIFE, written anew for CUDA. Its trained weights, rounded to half precision, are inside `MediaEnhancement.ax`, `libmediaenhancement_plugin.dll` and `MediaEnhancementConvert.exe`.
+- **Browser extension:** from 1.5.5 the extension's learned motion (Ultra motion from 1.7.0) runs the network of RIFE 4.25 from Practical-RIFE (after Zhewei Huang, Tianyuan Zhang, Wen Heng, Boxin Shi and Shuchang Zhou, "Real-Time Intermediate Flow Estimation for Video Frame Interpolation", ECCV 2022), written anew in WGSL (`engine/learned.js`); `engine/rife425.bin` holds its trained weights, rounded to half precision.
+- **Licence:** MIT, reproduced here and in the `THIRD-PARTY-NOTICES.txt` that comes with each program and extension package:
 
 ```
 MIT License
@@ -199,4 +200,4 @@ SOFTWARE.
 
 ## Pictures and video in the README
 
-The film frames in the README's demo video, browser extension picture and converter pictures are from *Tears of Steel*, (CC) Blender Foundation | mango.blender.org, licensed under the Creative Commons Attribution 3.0 licence: <https://creativecommons.org/licenses/by/3.0/>.
+*Sol Levante* by Netflix and Production I.G, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); *Sintel*, © Blender Foundation | durian.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); *A Trip Down Market Street* (1906), public domain; StEM2 -- Copyright 2022 -- American Society of Cinematographers -- All rights reserved. I cropped, enlarged and slowed down the clips and added frames.

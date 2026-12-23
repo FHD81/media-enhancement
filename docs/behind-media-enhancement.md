@@ -103,7 +103,7 @@ I also introduced dedicated Python tools called **Check Video Frames** and **Com
 
 These allow me to extract corresponding frames from original and enhanced videos, compare their colors and detail, and use local vision models to help identify potential problems.
 
-![Three crops of Tears of Steel comparing bicubic upscaling, Media Enhancement and the original 4K footage](images/upscaling-720p-to-4k.png)
+![Two eyes from Sol Levante: ordinary 4K from 720p, Ultra upscaling from 720p and the original 4K](images/upscaling-720p-to-4k.png)
 
 *An actual comparison between conventional upscaling, Media Enhancement and the original 4K footage.*
 
