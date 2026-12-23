@@ -9,7 +9,9 @@
 
 **Media Enhancement makes video smoother and sharper on Windows 10 and 11 with an NVIDIA RTX graphics card.** It works inside MPC-HC, VLC and PotPlayer, in your browser, and as a converter for video files. It is free.
 
-https://github.com/user-attachments/assets/4d074782-9e0e-4886-a7c2-ad6634691a81
+https://github.com/user-attachments/assets/ed051010-59f1-49c5-9f5e-18cff2d9f723
+
+[Watch the whole film in 4K on YouTube](https://youtu.be/GKFa0uvbkC8) (2 minutes)
 
 [Download](#download) · [MPC-HC](#mpc-hc) · [VLC and PotPlayer](#vlc-and-potplayer) · [Browser extension](#browser-extension) · [Converter](#converter) · [Common questions](#good-to-know)
 
@@ -22,7 +24,8 @@ https://github.com/user-attachments/assets/4d074782-9e0e-4886-a7c2-ad6634691a81
 - **New shortcuts:** **Ctrl+;** on and off, **Ctrl+'** menu, **Ctrl+/** statistics. You can choose your own.
 - **VLC** has a Media Enhancement menu, with the version and updates.
 - **Converter 0.8.0:** Ultra motion and upscaling, scheduled start, better ordinary-to-HDR conversion, colour and volume sliders, sleep or shut down when the list is done, and a new window.
-- **Browser 1.7.0:** Ultra motion, HDR picture and a panel with two pages.
+- **Browser 1.7:** Ultra motion, HDR picture and a panel with two pages.
+- **1.9.1:** the app asks for administrator permission when PotPlayer is in Program Files. **Browser 1.7.1** fixes an error at the start of HDR picture.
 
 https://github.com/user-attachments/assets/44ea9bd7-e2bb-4a5c-8e26-278ee7a5e707
 
@@ -34,18 +37,18 @@ https://github.com/user-attachments/assets/d2b936e5-9398-4113-b80a-1ea466f5e90b
 
 ![Two eyes from Sol Levante: ordinary 4K from 720p, Ultra upscaling from 720p and the original 4K](docs/images/upscaling-720p-to-4k.png)
 
-[Release notes](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.0) · [Browser release notes](https://github.com/FHD81/media-enhancement/releases/tag/browser-v1.7.0)
+[1.9.1](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.1) · [1.9](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.0) · [Browser 1.7.1](https://github.com/FHD81/media-enhancement/releases/tag/browser-v1.7.1)
 
 ## Download
 
 | | What it is for |
 | --- | --- |
-| [**Media Enhancement Setup 1.9**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.0/Media-Enhancement-Setup-1.9.0.exe) (311 MB) | MPC-HC, VLC and PotPlayer |
-| [**Converter Setup 0.8.0**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.0/Media-Enhancement-Converter-Setup-0.8.0.exe) (368 MB) | Converting video files. Works without the player |
-| [**Browser 1.7.0 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.0/Media-Enhancement-Browser-1.7.0-Chrome-Edge-Brave.zip) | Video on the web |
+| [**Media Enhancement Setup 1.9.1**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Setup-1.9.1.exe) (311 MB) | MPC-HC, VLC and PotPlayer |
+| [**Converter Setup 0.8.0**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Converter-Setup-0.8.0.exe) (368 MB) | Converting video files. Works without the player |
+| [**Browser 1.7.1 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Browser-1.7.1-Chrome-Edge-Brave.zip) | Video on the web |
 | [**Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/media-enhancement/) | Video on the web, in Firefox |
 
-[Checksums](https://github.com/FHD81/media-enhancement/releases/download/v1.9.0/SHA256SUMS.txt) for all files.
+[Checksums](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/SHA256SUMS.txt) for all files.
 
 **You need** Windows 10 or 11 (64-bit), an NVIDIA RTX card with a current driver, and about 1 GB of free space. Creating extra frames in the players needs an RTX 40 or 50 card. Upscaling, sharpening and grain removal also work on RTX 20 and 30 cards. The browser extension works on other modern graphics cards too.
 
@@ -71,7 +74,7 @@ If Media Enhancement is missing from that menu, close MPC-HC, open the Media Enh
 
 ![Left: View, Media Enhancement in VLC. Right: the menu it opens](docs/images/vlc-menu.jpg)
 
-**PotPlayer:** install the [64-bit version from Kakao](https://potplayer.tv/) in a folder you can write to, close it, then tick **Add PotPlayer** in Setup or choose **PotPlayer profile** in the app. While a video plays, right-click the picture and choose **Filters › Media Enhancement**.
+**PotPlayer:** install the [64-bit version from Kakao](https://potplayer.tv/), close it, then tick **Add PotPlayer** in Setup or choose **PotPlayer profile** in the app. If PotPlayer is in Program Files, Windows asks for administrator permission: choose **Yes**. PotPlayer can't save other settings there; to change them for good, install it in a folder of your own. While a video plays, right-click the picture and choose **Filters › Media Enhancement**.
 
 ![The Media Enhancement menu open in PotPlayer while a film plays](docs/images/potplayer-menu.jpg)
 
