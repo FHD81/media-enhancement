@@ -29,7 +29,7 @@ When you voluntarily visit GitHub to report an issue, the information you choose
 - **activeTab**: enables the browser action to operate on the current page when you use the extension.
 - **scripting**: runs the packaged local enhancement and detection code in the appropriate video frame on a permitted site.
 - **storage**: remembers local preferences and temporary state; no remote synchronization is used by the extension.
-- **Site access**: broad website access allows automatic detection and enhancement of videos across the web, including embedded video players. You can limit or revoke site access in Chrome's extension settings, use the extension manually where supported, or switch automatic enhancement off. The extension does not bypass copy protection or browser restrictions.
+- **Site access**: broad website access allows automatic detection and enhancement of videos across the web, including embedded video players. You can limit or revoke site access in your browser’s extension settings, use the extension manually where supported, or switch automatic enhancement off. The extension does not bypass copy protection or browser restrictions.
 
 ## Retention and deletion
 
