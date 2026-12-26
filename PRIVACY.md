@@ -2,7 +2,7 @@
 
 Effective date: 26 December 2026
 
-Media Enhancement is developed and maintained by FHD81. This policy covers the Chromium browser extension (Chrome Web Store and the separately distributed Chrome, Edge and Brave ZIP).
+Media Enhancement is developed and maintained by FHD81. This policy covers the Chromium extension distributed through the Chrome Web Store and Microsoft Edge Add-ons, as well as the separate ZIP for Chrome, Edge and Brave.
 
 ## What the extension does
 
@@ -18,9 +18,9 @@ Your enhancement preferences, shortcuts, selected modes and panel settings are s
 
 ## Data transmission, collection and sharing
 
-The Chrome Web Store edition contains the processing code and model weights in its installation package. It does not send video frames, browsing activity, settings, or identifiers to the developer or third parties. It does not include analytics, advertising, tracking or an external account system. The Chrome Web Store provides installation and updates; Google may handle associated browser/store services under its own privacy policy.
+Both store editions include the processing code and model weights in the installation package. Neither edition sends video frames, browsing activity, settings or identifiers to the developer or third parties. The extension has no analytics, advertising, tracking or external account system. The store you install it from handles installation and updates. Google and Microsoft may process information for their respective browser and store services under their own privacy policies.
 
-The separate GitHub ZIP edition may periodically request public release metadata from the GitHub API to display a version notification. This request does not include video frames, browsing history, settings or account credentials. GitHub may receive ordinary connection information such as the requesting IP address under its own privacy policy. The Chrome Web Store edition does not perform this check.
+The separate GitHub ZIP edition may periodically request public release metadata from the GitHub API to display a version notification. This request does not include video frames, browsing history, settings or account credentials. GitHub may receive ordinary connection information such as the requesting IP address under its own privacy policy. Neither the Chrome Web Store edition nor the Microsoft Edge Add-ons edition performs this check.
 
 When you voluntarily visit GitHub to report an issue, the information you choose to provide there is subject to GitHub's privacy practices. Avoid including personal or confidential information in public reports.
 
