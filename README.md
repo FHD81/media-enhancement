@@ -45,7 +45,8 @@ https://github.com/user-attachments/assets/d2b936e5-9398-4113-b80a-1ea466f5e90b
 | --- | --- |
 | [**Media Enhancement Setup 1.9.1**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Setup-1.9.1.exe) (311 MB) | MPC-HC, VLC and PotPlayer |
 | [**Converter Setup 0.8.0**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Converter-Setup-0.8.0.exe) (368 MB) | Converting video files. Works without the player |
-| [**Browser 1.7.1 for Chrome, Edge and Brave**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Browser-1.7.1-Chrome-Edge-Brave.zip) | Video on the web |
+| [**Chrome Web Store**](https://chromewebstore.google.com/detail/ccnlamapjpmbbpbceoeknielkinaaomm) | Video on the web, in Chrome |
+| [**Browser 1.7.1 for Chrome, Edge and Brave (manual installation)**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Browser-1.7.1-Chrome-Edge-Brave.zip) | Video on the web |
 | [**Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/media-enhancement/) | Video on the web, in Firefox |
 
 [Checksums](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/SHA256SUMS.txt) for all files.
@@ -99,7 +100,8 @@ https://github.com/user-attachments/assets/dfb43cef-f77e-47e0-bf3e-fa054695b08a
 
 **Install**
 
-- **Chrome, Edge or Brave:** unzip the download to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on **Developer mode**, choose **Load unpacked** and select the folder.
+- **Chrome:** [install it from the Chrome Web Store](https://chromewebstore.google.com/detail/ccnlamapjpmbbpbceoeknielkinaaomm).
+- **Chrome, Edge or Brave (manual installation):** unzip the download to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on **Developer mode**, choose **Load unpacked** and select the folder.
 - **Firefox:** [install it from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). On Windows, restart Firefox once. A new version appears there as soon as Mozilla has checked it.
 
 **Use**
@@ -113,7 +115,7 @@ https://github.com/user-attachments/assets/dfb43cef-f77e-47e0-bf3e-fa054695b08a
 
 **It can't enhance** copy-protected video (as on most streaming services) and players that block access to their picture.
 
-**Privacy:** the extension runs only on your computer and collects nothing. The Chrome, Edge and Brave copy asks GitHub for a new version at most once a day.
+**Privacy:** the extension runs only on your computer and collects nothing. The manually installed Chrome, Edge and Brave copy asks GitHub for a new version at most once a day.
 
 ## Converter
 
