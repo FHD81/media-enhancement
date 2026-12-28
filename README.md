@@ -7,7 +7,7 @@
 
 [![Download the latest release](https://img.shields.io/github/v/release/FHD81/media-enhancement?label=download&color=5E769C&style=for-the-badge)](../../releases/latest) [![Support Media Enhancement via PayPal](https://img.shields.io/badge/Support_via_PayPal-003087?style=for-the-badge)](https://paypal.me/MediaEnhancement)
 
-**Media Enhancement makes video smoother and sharper on Windows 10 and 11 with an NVIDIA RTX graphics card.** It works inside MPC-HC, VLC and PotPlayer, in your browser, and as a converter for video files. It is free.
+**Media Enhancement makes video smoother and sharper.** Use it in MPC-HC, VLC and PotPlayer on Windows, save enhanced video with the converter, or watch online with the desktop browser extension. All three are free.
 
 https://github.com/user-attachments/assets/ed051010-59f1-49c5-9f5e-18cff2d9f723
 
@@ -15,17 +15,26 @@ https://github.com/user-attachments/assets/ed051010-59f1-49c5-9f5e-18cff2d9f723
 
 [Download](#download) · [MPC-HC](#mpc-hc) · [VLC and PotPlayer](#vlc-and-potplayer) · [Browser extension](#browser-extension) · [Converter](#converter) · [Common questions](#good-to-know)
 
-## New in 1.9
+## What’s new
 
-- **Ultra motion** for RTX 40 and 50 cards: a learned model draws the created frames, so arms, hands and scrolling text keep their shape. Choose it under **Quality**.
-- **Ultra upscaling:** our own network, with sharper lines and texture. Choose it under **Tuning**.
-- **HDR picture:** ordinary video shown in HDR on an HDR display, with sliders. It is off until you turn it on.
-- **10-bit AV1** video is enhanced.
-- **New shortcuts:** **Ctrl+;** on and off, **Ctrl+'** menu, **Ctrl+/** statistics. You can choose your own.
-- **VLC** has a Media Enhancement menu, with the version and updates.
-- **Converter 0.8.0:** Ultra motion and upscaling, scheduled start, better ordinary-to-HDR conversion, colour and volume sliders, sleep or shut down when the list is done, and a new window.
-- **Browser 1.7:** Ultra motion, HDR picture and a panel with two pages.
-- **1.9.1:** the app asks for administrator permission when PotPlayer is in Program Files. **Browser 1.7.1** fixes an error at the start of HDR picture.
+- [**Player 1.9.2 and Converter 0.8.1**](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.2) fix an [Ultra motion startup error](https://github.com/FHD81/media-enhancement/issues/30) on some RTX cards. If Ultra can’t start, the player keeps the quality that was working.
+- **MPC-HC** can prepare the first frames before 6× Ultra playback of 24 fps video. **VLC** handles the end of videos with audio more reliably.
+- **RTX 20 and 30 series** owners can try [experimental 2× or 4× motion](#experimental-motion) on 8-bit SDR video.
+- **Converter** adds an **Ultra Lite** preset for turning supported 720p60 SDR clips into 1080p120 video.
+- [**Browser 1.7.2**](https://github.com/FHD81/media-enhancement/releases/tag/browser-v1.7.2) works in fullscreen on more sites. It adds live playback statistics and recovers from interruptions by showing the original video until fresh frames arrive.
+- **Fast motion** looks cleaner around moving hands in my boxing tests. The quickest punches and some vertical camera moves can still show distortion.
+
+### Other changes in 1.9
+
+- **Ultra motion** on RTX 40 and 50 cards uses a learned model to draw the extra frames. Choose it under **Quality**.
+- **Ultra upscaling** sharpens lines and textures. Choose it under **Tuning**.
+- **SDR to HDR** can show ordinary video on an HDR display with brighter highlights. It’s off by default.
+- **10-bit AV1** videos can now be enhanced.
+- **Shortcuts** include **Ctrl+;** to switch enhancement on and off, **Ctrl+'** for the menu and **Ctrl+/** for statistics. You can change them.
+- **VLC** has a Media Enhancement menu with version and update information.
+- **Converter 0.8.0** introduced Ultra motion and upscaling, scheduled start, improved HDR conversion, colour and volume sliders, and options to sleep or shut down when a batch finishes.
+- **Browser 1.7** introduced Ultra motion, SDR to HDR and a two-page panel.
+- **Player 1.9.1** asks for administrator permission when PotPlayer is in Program Files. **Browser 1.7.1** fixed an error when enabling SDR to HDR.
 
 https://github.com/user-attachments/assets/44ea9bd7-e2bb-4a5c-8e26-278ee7a5e707
 
@@ -37,25 +46,29 @@ https://github.com/user-attachments/assets/d2b936e5-9398-4113-b80a-1ea466f5e90b
 
 ![Two eyes from Sol Levante: ordinary 4K from 720p, Ultra upscaling from 720p and the original 4K](docs/images/upscaling-720p-to-4k.png)
 
-[1.9.1](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.1) · [1.9](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.0) · [Browser 1.7.1](https://github.com/FHD81/media-enhancement/releases/tag/browser-v1.7.1)
+Previous releases · [1.9.1](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.1) · [1.9](https://github.com/FHD81/media-enhancement/releases/tag/v1.9.0) · [Browser 1.7.1](https://github.com/FHD81/media-enhancement/releases/tag/browser-v1.7.1)
 
 ## Download
 
-| | What it is for |
+| Download | What it’s for |
 | --- | --- |
-| [**Media Enhancement Setup 1.9.1**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Setup-1.9.1.exe) (311 MB) | MPC-HC, VLC and PotPlayer |
-| [**Converter Setup 0.8.0**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Converter-Setup-0.8.0.exe) (368 MB) | Converting video files. Works without the player |
-| [**Chrome Web Store**](https://chromewebstore.google.com/detail/ccnlamapjpmbbpbceoeknielkinaaomm) | Video on the web, in Chrome |
-| [**Browser 1.7.1 for Chrome, Edge and Brave (manual installation)**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/Media-Enhancement-Browser-1.7.1-Chrome-Edge-Brave.zip) | Video on the web |
-| [**Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/media-enhancement/) | Video on the web, in Firefox |
+| [**Player Setup 1.9.2**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/Media-Enhancement-Setup-1.9.2.exe) (337 MB) | MPC-HC, VLC and PotPlayer |
+| [**Converter Setup 0.8.1**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/Media-Enhancement-Converter-Setup-0.8.1.exe) (371 MB) | Save enhanced files without installing the player |
+| [**Chrome Web Store**](https://chromewebstore.google.com/detail/media-enhancement/ccnlamapjpmbbpbceoeknielkinaaomm) | Chrome and Brave with automatic store updates |
+| [**Browser 1.7.2 ZIP**](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/Media-Enhancement-Browser-1.7.2-Chrome-Edge-Brave.zip) | Manual installation in Chrome, Edge and Brave |
+| [**Firefox Add-ons**](https://addons.mozilla.org/firefox/addon/media-enhancement/) · [Signed 1.7.2 XPI](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/Media-Enhancement-Browser-1.7.2-Firefox.xpi) | Firefox for desktop |
 
-[Checksums](https://github.com/FHD81/media-enhancement/releases/download/v1.9.1/SHA256SUMS.txt) for all files.
+[SHA-256 checksums](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/SHA256SUMS.txt) · [Modified MPC Video Renderer source](https://github.com/FHD81/media-enhancement/releases/download/v1.9.2/MPC-Video-Renderer-0.11.2-modified-source.zip)
 
-**You need** Windows 10 or 11 (64-bit), an NVIDIA RTX card with a current driver, and about 1 GB of free space. Creating extra frames in the players needs an RTX 40 or 50 card. Upscaling, sharpening and grain removal also work on RTX 20 and 30 cards. The browser extension works on other modern graphics cards too.
+Store updates can arrive later than the GitHub release. If the Chrome Web Store still shows 1.7.1, use the ZIP for 1.7.2 or wait for the automatic update. Use only one copy of the extension at a time.
+
+**Player and converter** require 64-bit Windows 10 or 11, a current NVIDIA RTX driver and about 1 GB of free space. Standard NVIDIA frame generation requires an RTX 40 or 50 card. RTX 20 and 30 cards support upscaling, sharpening and grain removal, with experimental CUDA motion available separately.
+
+**The browser extension** also works on other compatible GPUs. Turn on graphics acceleration in your browser.
 
 ## MPC-HC
 
-1. Close your video players and run the Setup. Windows may warn you because the installer isn't signed. Setup can download MPC-HC for you if you don't have it.
+1. Close your video players and run Player Setup. Windows may warn you because the installers are unsigned. Setup can download MPC-HC if needed.
 2. Open a video. Media Enhancement starts by itself and chooses the settings for each video.
 3. To change something, open **Play › Filters › Media Enhancement** in MPC-HC, press **Ctrl+'**, or open the **Media Enhancement** app from the Start menu.
 
@@ -83,9 +96,9 @@ The profile is a file named `PotPlayerMini64.ini` beside the player. If the file
 
 ## What it does
 
-- **Smoother motion.** Creates extra frames, 2× to 10×, or as many as your screen can show (**Match display**, the default). A 24 fps film can play at 60, 120 or 240 fps. At scene cuts it shows the film's own frames.
-- **Sharper picture.** Enlarges video to your screen with NVIDIA Video Super Resolution or Ultra upscaling, up to 8K, and sharpens fine detail without halos.
-- **HDR.** HDR10 and HLG videos are enhanced and stay HDR. **HDR picture** shows ordinary video in HDR; it needs HDR turned on in Windows.
+- **Smoother motion.** Choose 2× to 10× on supported cards or keep **Match display**, the default. A 24 fps film can play at 60, 120 or 240 fps if your GPU and screen can keep up. At scene cuts the player shows the original frames.
+- **Sharper picture.** Enlarge video with NVIDIA Video Super Resolution or Ultra upscaling and sharpen fine detail.
+- **HDR.** HDR10 and HLG can stay in HDR. For ordinary video in MPC-HC or PotPlayer, turn on HDR in Windows, enable **SDR to HDR** and reopen the video.
 - **Old and grainy films.** Takes film grain out and keeps the detail.
 - **The right settings for your card.** Setup measures your graphics card, and the app marks choices that are too much for it in red.
 - **Profiles** for movies, TV and anime, chosen for each video, or your own.
@@ -100,22 +113,24 @@ https://github.com/user-attachments/assets/dfb43cef-f77e-47e0-bf3e-fa054695b08a
 
 **Install**
 
-- **Chrome:** [install it from the Chrome Web Store](https://chromewebstore.google.com/detail/ccnlamapjpmbbpbceoeknielkinaaomm).
-- **Chrome, Edge or Brave (manual installation):** unzip the download to a folder you keep. Open `chrome://extensions` (`edge://extensions`, `brave://extensions`), switch on **Developer mode**, choose **Load unpacked** and select the folder.
-- **Firefox:** [install it from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). On Windows, restart Firefox once. A new version appears there as soon as Mozilla has checked it.
+- **Chrome and Brave** · [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/media-enhancement/ccnlamapjpmbbpbceoeknielkinaaomm).
+- **Chrome, Edge or Brave** · For a manual install, unzip the download to a folder you’ll keep. Open `chrome://extensions`, `edge://extensions` or `brave://extensions`. Switch on **Developer mode**, choose **Load unpacked** and select the extracted folder.
+- **Firefox** · [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/media-enhancement/). On Windows, restart Firefox once.
 
 **Use**
 
 - It starts by itself when a video plays with sound. **Ctrl+;** switches it on and off, **Ctrl+'** opens the panel.
-- The first page has upscaling, sharpness and extra frames. The **Picture** page has HDR picture, brightness, contrast, saturation, gamma and a second sharpness for texture.
-- **Ultra motion** keeps hands, limbs and scrolling text in shape. It pauses by itself if your graphics card can't keep up.
-- **HDR picture** works in Chrome, Edge and Brave on an HDR display.
+- Open **Effects** for upscaling and motion. Open **Picture** for SDR to HDR, brightness, contrast, saturation, gamma and texture.
+- **Ultra motion** can reduce distortion around hands, limbs and scrolling text. It pauses if your GPU can’t keep up.
+- **Effects → Motion → Live stats** shows the source, generated and output frame rates, playback speed, source drops and buffer status.
+- **Fullscreen** works on more sites, including players that put just the video in fullscreen. You may see a brief skip on entry. In Firefox the original picture can show while playback controls are visible.
+- **SDR to HDR** can brighten highlights on an HDR display in Chrome, Edge and Brave. The extension can’t yet preserve original 10-bit HDR10 or HLG through frame generation.
 
 **Needs** Chrome, Edge or Brave 121 or newer, or Firefox 144 or newer. 4K video needs a fast graphics card.
 
 **It can't enhance** copy-protected video (as on most streaming services) and players that block access to their picture.
 
-**Privacy:** the extension runs only on your computer and collects nothing. The manually installed Chrome, Edge and Brave copy asks GitHub for a new version at most once a day.
+**Privacy** · Video processing stays on your computer. Site access lets the extension find and enhance videos where you allow it to run. The manually installed Chrome, Edge and Brave version periodically checks GitHub for updates.
 
 ## Converter
 
@@ -124,8 +139,9 @@ Improves video files and saves them as new files. It has its own Setup and works
 ![The converter's window: the original and the enhanced frame side by side, the list of videos and the settings](docs/images/converter.png)
 
 - **Presets** for 60, 120 and 240 fps, anime, grainy film, badly compressed video and old VHS tapes. Keep the size or choose 1080p, 1440p or 4K.
+- **Ultra Lite** targets 1080p120 from 720p60 8-bit SDR. It selects 1080p, **Double** and Ultra Lite upscaling.
 - **Repairs:** compression damage, shaky pictures, faded colours, interlaced video, black bars and noisy tape edges.
-- **HDR:** keep it, turn it into ordinary video, or turn ordinary video into HDR10.
+- **HDR** defaults to **Keep**. Choose **To SDR** for ordinary video or **To HDR** to save an HDR10 copy.
 - **Colour and sound:** brightness, contrast, saturation, warmth and volume, clearer voices, even loudness and less noise.
 - **Files:** MKV, MP4, MOV and WebM with HEVC, AV1, H.264, ProRes or FFV1.
 - **For long lists:** **Start later**, skip videos that are already converted, watch a folder, and put the PC to sleep or shut it down when the list is done.
@@ -139,13 +155,16 @@ Improves video files and saves them as new files. It has its own Setup and works
 - **Interlaced video** is enhanced when LAV Video deinterlaces it (YADIF or BWDIF in its settings).
 - **To uninstall,** use Settings › Apps › Installed apps in Windows. MPC-HC and VLC stay unless you choose to remove them.
 
+### Experimental motion
+
 <details>
-<summary><b>Experimental: RTX 20 and 30 cards</b></summary>
+<summary><b>How to enable motion on RTX 20 and 30 cards</b></summary>
 
-NVIDIA's frame generation needs an RTX 40 or 50 card. For older cards there are two experiments, both off by default. I tested them only on an RTX 5090, so your reports from an RTX 20 or 30 card help a lot.
+Both options are off by default. I haven’t verified them on physical RTX 20 or 30 cards yet. The display and GPU can limit playback speed.
 
-- **CUDA motion 2×** doubles the frame rate of ordinary 8-bit video. Set the frame rate to **2×**, open **GPU** in the app, tick **CUDA motion 2x (experimental)**, click **Apply** and open the video again.
-- **RTX 20/30 profiles** keep the graphics card's work within a smaller limit. Open **GPU**, turn on **Adjust to the GPU automatically**, tick **RTX 20/30 profiles (experimental)** and click **Apply**.
+- **Player** · For 8-bit SDR, select **2×** or **4×**. Under **Performance**, enable **CUDA 2× / 4× (experimental)**, click **Apply** and reopen the video. On RTX 40 or 50 cards, turn this off to return to standard generation.
+- **Converter** · Choose **CUDA 2× / 4× (experimental)** and **Double** or **4×** for 8-bit SDR. Turn off temporal grain removal.
+- **GPU profiles** · Turn on **Auto adjust** and **RTX 20/30 (experimental)** in the player, then click **Apply** to use a smaller GPU budget.
 
 </details>
 
